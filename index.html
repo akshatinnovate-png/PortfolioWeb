@@ -2930,6 +2930,31 @@ ul.globe-stops {
 .press__more { margin: 26px 0 0; font-family: var(--mono); font-size: 13.5px; }
 .press__more a { color: var(--ink); border-bottom: 1px solid var(--divider); }
 .press__more a:hover { border-bottom-color: var(--ink); }
+
+/* ==========================================================================
+   Static fallbacks — the real content for anything that does not run JS.
+   The scripts clear these and rebuild the animated versions in their place.
+   ========================================================================== */
+.static-list { max-width: 1100px; margin: 0 auto; font-size: 15px; line-height: 1.55; }
+.static-list h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin: 22px 0 8px; }
+.static-list ul, .static-list ol { margin: 0 0 4px; padding-left: 20px; }
+.static-list li { margin: 0 0 9px; }
+.static-list span { color: var(--n-600); }
+.static-list__win { margin: 3px 0; }
+.static-list__tags { margin: 3px 0 0; font-family: var(--mono); font-size: 11.5px; color: var(--n-600); }
+
+/* ==========================================================================
+   01f RESEARCH & POSITIONS
+   ========================================================================== */
+.roles { padding: 92px var(--gutter) 96px; border-top: 1px solid var(--divider); }
+.roles__inner { max-width: 1180px; margin: 0 auto; }
+.roles__h { margin: 16px 0 0; font-size: clamp(27px, 3.3vw, 46px); line-height: 1.09; letter-spacing: -0.02em; }
+.roles__lede { margin: 20px 0 0; max-width: 72ch; font-size: 17px; line-height: 1.6; }
+.roles__list { margin: 34px 0 0; border-top: 1px solid var(--divider); }
+.roles__list dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--c-700); padding: 18px 0 0; }
+.roles__list dd { margin: 0; padding: 4px 0 18px; border-bottom: 1px solid var(--divider); font-size: 15px; line-height: 1.55; }
+.roles__list dd b { display: block; font-size: 17px; }
+.roles__list dd span { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--n-600); margin: 2px 0 6px; }
 </style>
 <link rel="canonical" href="https://akshatinnovate-png.github.io/PortfolioWeb/">
 <meta name="author" content="Akshat Sarkar">
@@ -2937,13 +2962,13 @@ ul.globe-stops {
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Akshat Sarkar — Portfolio">
 <meta property="og:title" content="Akshat Sarkar — Portfolio">
-<meta property="og:description" content="Akshat Sarkar — student innovator in AI, robotics and systems engineering. Emergent Ventures grantee. Seven languages, eleven projects, eleven national and international recognitions.">
+<meta property="og:description" content="Akshat Sarkar — student innovator in AI, robotics and systems engineering. Emergent Ventures grantee. Seven languages, eleven projects, fourteen national and international recognitions. AI researcher at IIT Kharagpur's CoE in Advanced Manufacturing Technology.">
 <meta property="og:url" content="https://akshatinnovate-png.github.io/PortfolioWeb/">
 <meta property="profile:first_name" content="Akshat">
 <meta property="profile:last_name" content="Sarkar">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Akshat Sarkar — Portfolio">
-<meta name="twitter:description" content="Akshat Sarkar — student innovator in AI, robotics and systems engineering. Emergent Ventures grantee. Seven languages, eleven projects, eleven national and international recognitions.">
+<meta name="twitter:description" content="Akshat Sarkar — student innovator in AI, robotics and systems engineering. Emergent Ventures grantee. Seven languages, eleven projects, fourteen national and international recognitions. AI researcher at IIT Kharagpur's CoE in Advanced Manufacturing Technology.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2964,11 +2989,19 @@ ul.globe-stops {
       "@type": "Place",
       "name": "Jamshedpur, Jharkhand, India"
     },
-    "affiliation": {
-      "@type": "EducationalOrganization",
-      "name": "Gulmohur High School",
-      "address": "Jamshedpur, Jharkhand, India"
-    },
+    "affiliation": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Gulmohur High School",
+        "address": "Jamshedpur, Jharkhand, India"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Centre of Excellence in Advanced Manufacturing Technology, Indian Institute of Technology Kharagpur",
+        "address": "Kharagpur, West Bengal, India",
+        "description": "AI Researcher and External Collaborator, May to June 2026 - deep-learning machine vision for automated PCB quality inspection, invited by Prof. S. K. Pal."
+      }
+    ],
     "knowsAbout": [
       "Artificial Intelligence",
       "Robotics",
@@ -2977,16 +3010,20 @@ ul.globe-stops {
       "Software Development"
     ],
     "award": [
-      "1st Place, Senior Coding Category (North & East Region), National Design Championship 2026",
+      "Global 1st, Coding, International Design Championship 2026 (also topped the North & East region)",
       "Emergent Ventures Grant (US$9,500), Mercatus Center at George Mason University (2026)",
       "INSPIRE MANAK 2025 National Awardee, DST and NIF India (awarded 2026)",
-      "Top 40 Finalist, Samsung Solve for Tomorrow India (2026)",
-      "1st Place, Junior Category, Amazon AWS Innovate X (2026)",
-      "5th Rank, Rhapsody 4.0 Coding Challenge, IISc Bengaluru (2026)",
-      "Runner-up, SparkX, IIT Bombay Techfest (2025)",
-      "Top 5, Industry Academia Conclave, NIT Jamshedpur (2025)",
-      "Runner-up, Design Championship, ICT 360 (2025)",
-      "Runner-up, Best Innovation Category, Blixathon, IIT Bombay Techfest (2024)"
+      "Top 40 Finalist, Samsung Solve for Tomorrow India 2026, FITT, IIT Delhi",
+      "1st Place, Open Category, Amazon AWS Innovate X (2026)",
+      "5th Rank, Rhapsody 4.0 Coding Challenge, IISc Bengaluru (2026) - only school student in the ranking",
+      "National Finalist, Economic Times AI Hackathon (2026)",
+      "Campus Ambassador, IIT Bombay Techfest 2026 - among the top 300 ambassadors",
+      "Startup incubation and Rs 5 lakh seed capital, CIIC, NIT Jamshedpur (DST-NIDHI), 2026",
+      "B rating (89/100), M8ven Trust Index (2026)",
+      "National Runner-up, Coding, International Design Championship 2025 (ICT 360)",
+      "Top 5 and Honorary Awardee, Industry Academia Conclave, ITBI, NIT Jamshedpur (2025)",
+      "National Runner-up, SparkX, IIT Bombay Techfest (2025)",
+      "Runner-up, Best Innovation Category Award, Blixathon, IIT Bombay Techfest (2024)"
     ],
     "sameAs": [
       "https://github.com/akshatinnovate-png",
@@ -3192,6 +3229,40 @@ ul.globe-stops {
           "name": "The Avenue Mail"
         }
       }
+    ],
+    "hasOccupation": [
+      {
+        "@type": "Role",
+        "roleName": "AI Researcher and External Collaborator",
+        "startDate": "2026-05",
+        "endDate": "2026-06",
+        "description": "Centre of Excellence in Advanced Manufacturing Technology, IIT Kharagpur. Custom convolutional neural network for pixel-level detection of SMD components, microcontrollers and trace anomalies on printed circuit boards."
+      },
+      {
+        "@type": "Role",
+        "roleName": "Founder, GridSphere",
+        "startDate": "2025",
+        "description": "Smart AI microgrid, incubated at CIIC, NIT Jamshedpur under DST-NIDHI with Rs 5 lakh seed capital."
+      },
+      {
+        "@type": "Role",
+        "roleName": "Team Lead, International Astronomical Search Collaboration (IASC), a NASA citizen science programme",
+        "startDate": "2027-01-04",
+        "endDate": "2027-01-28",
+        "description": "Upcoming January 2027 asteroid search campaign over Pan-STARRS imagery; detections reported to the Minor Planet Center."
+      },
+      {
+        "@type": "Role",
+        "roleName": "Intern, Akshen Electric",
+        "startDate": "2026-08",
+        "description": "EV two-wheeler market research and product validation."
+      },
+      {
+        "@type": "Role",
+        "roleName": "Emergent Ventures Grantee, Mercatus Center at George Mason University",
+        "startDate": "2026-10",
+        "description": "US$9,500 grant to develop TS-GLDC, an electricity-free LPG leak-detection tape."
+      }
     ]
   }
 }
@@ -3383,8 +3454,8 @@ ul.globe-stops {
       <h2 class="about__h">About Akshat Sarkar</h2>
       <p>Akshat Sarkar (<span lang="hi">&#2309;&#2325;&#2381;&#2359;&#2340; &#2360;&#2352;&#2325;&#2366;&#2352;</span>) is a Class 9 student at Gulmohur High School in Jamshedpur, Jharkhand, India. He works on AI, robotics and edge systems.</p>
       <p>He created TS-GLDC, an electricity-free LPG leak detection tape. It received a US$9,500 Emergent Ventures grant from the Mercatus Center at George Mason University in 2026, and was an INSPIRE MANAK 2025 National Awardee (DST and NIF India).</p>
-      <p>His smart-microgrid project GridSphere is incubated at CIIC, NIT Jamshedpur. He worked with the CoE in Advanced Manufacturing Technology at IIT Kharagpur on machine vision for PCB inspection.</p>
-      <p>His other recognition includes 1st Place, Senior Coding Category (North &amp; East Region), at the National Design Championship 2026; 1st Place, Junior Category, at Amazon AWS Innovate X (2026); 5th Rank at Rhapsody 4.0, IISc Bengaluru (2026); and Top 40 at Samsung Solve for Tomorrow India 2026.</p>
+      <p>His smart-microgrid project GridSphere is incubated at CIIC, NIT Jamshedpur. From May to June 2026 he was an AI Researcher and External Collaborator at the Centre of Excellence in Advanced Manufacturing Technology, IIT Kharagpur, invited by Prof. S. K. Pal to build a deep-learning machine vision model for automated PCB quality inspection. In January 2027 he leads a team in the International Astronomical Search Collaboration, a NASA citizen science programme.</p>
+      <p>His other recognition includes Global 1st in Coding at the International Design Championship 2026; National Runner-up at the International Design Championship 2025 (ICT 360); 1st Place, Open Category, at Amazon AWS Innovate X (2026); 5th Rank at Rhapsody 4.0, IISc Bengaluru (2026); National Finalist at the Economic Times AI Hackathon 2026; Top 40 at Samsung Solve for Tomorrow India 2026; Top 5 and Honorary Awardee at the Industry Academia Conclave, ITBI, NIT Jamshedpur (2025); and Campus Ambassador for IIT Bombay Techfest 2026.</p>
       <p>His work has been covered by The Times of India, News18 Hindi, Amar Ujala, Hindustan, Prabhat Khabar and Moneycontrol.</p>
     </div>
 
@@ -3398,12 +3469,39 @@ ul.globe-stops {
         <dd>TS-GLDC is an electricity-free LPG leak detection tape created by Akshat Sarkar. It received a US$9,500 Emergent Ventures grant from the Mercatus Center at George Mason University in 2026 and was an INSPIRE MANAK 2025 National Awardee (DST and NIF India).</dd>
 
         <dt>What awards has Akshat Sarkar won?</dt>
-        <dd>For TS-GLDC he received the US$9,500 Emergent Ventures grant (2026) and the INSPIRE MANAK 2025 National Award (DST and NIF India). He also took 1st Place, Senior Coding Category (North &amp; East Region), at the National Design Championship 2026 for Mercury; 1st Place, Junior Category, at Amazon AWS Innovate X (2026); 5th Rank at Rhapsody 4.0, IISc Bengaluru (2026); and Top 40 at Samsung Solve for Tomorrow India 2026.</dd>
+        <dd>For TS-GLDC he received the US$9,500 Emergent Ventures grant (2026) and the INSPIRE MANAK 2025 National Award (DST and NIF India). He also took Global 1st in Coding at the International Design Championship 2026 for Mercury, topping the North &amp; East region on the way; 1st Place, Open Category, at Amazon AWS Innovate X (2026); National Runner-up in Coding at the International Design Championship 2025 (ICT 360); 5th Rank at Rhapsody 4.0, IISc Bengaluru (2026) as the only school student in the ranking; National Finalist at the Economic Times AI Hackathon 2026; and Top 40 at Samsung Solve for Tomorrow India 2026.</dd>
 
         <dt>Where is Akshat Sarkar from?</dt>
         <dd>He is from Jamshedpur, Jharkhand, India, where he is a Class 9 student at Gulmohur High School.</dd>
       </dl>
     </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     01f RESEARCH & POSITIONS — static, no JS, no .reveal
+     ====================================================================== -->
+<section class="roles" id="research" data-screen-label="01f Research">
+  <div class="roles__inner">
+    <span class="kicker kicker--m">01f &#8212; Research &amp; positions</span>
+    <h2 class="roles__h">Machine vision research<br>at IIT Kharagpur.</h2>
+    <p class="roles__lede">In May 2026 Akshat Sarkar was invited by Prof. S. K. Pal to the <strong>Centre of Excellence in Advanced Manufacturing Technology at IIT Kharagpur</strong> as an External Collaborator and AI Researcher. He designed a deep-learning computer vision model for automated quality inspection &#8212; a custom convolutional neural network for pixel-level feature extraction, identifying and verifying minute surface-mount devices (SMD), microcontrollers and trace anomalies on complex printed circuit boards. The collaboration ran to June 2026.</p>
+    <dl class="roles__list">
+      <dt>AI Researcher &#183; External Collaborator</dt>
+      <dd><b>CoE in Advanced Manufacturing Technology, IIT Kharagpur</b><span>May &#8211; June 2026</span>Deep-learning machine vision for automated PCB quality inspection. Invited by Prof. S. K. Pal.</dd>
+
+      <dt>Founder</dt>
+      <dd><b>GridSphere</b><span>2025 &#8211; present</span>Smart AI microgrid. Incubated at CIIC, NIT Jamshedpur under the DST&#8211;NIDHI ecosystem, with &#8377;5 lakh seed capital.</dd>
+
+      <dt>Team Lead &#183; upcoming</dt>
+      <dd><b>International Astronomical Search Collaboration (IASC), a NASA citizen science programme</b><span>January 2027 campaign &#183; 4&#8211;28 January</span>Asteroid search over Pan-STARRS imagery using Astrometrica; confirmed detections are reported to the Minor Planet Center.</dd>
+
+      <dt>Intern</dt>
+      <dd><b>Akshen Electric</b><span>August 2026 &#8211; present</span>EV two-wheeler market research, validation and prototyping roadmap input.</dd>
+
+      <dt>Emergent Ventures Grantee</dt>
+      <dd><b>Mercatus Center at George Mason University</b><span>October 2026 &#8211; present</span>US$9,500 grant to develop TS-GLDC, an electricity-free LPG leak-detection tape.</dd>
+    </dl>
   </div>
 </section>
 
@@ -3453,7 +3551,7 @@ ul.globe-stops {
       <a class="p8card" href="https://timesofindia.indiatimes.com/city/ranchi/jamshedpur-student-wins-regional-coding-award-with-ai-powered-sign-language-interpreter/articleshow/135737093.cms" target="_blank" rel="noopener noreferrer" data-cursor="Read">
         <span class="p8card__when">November 2026</span>
         <span class="p8card__title">Mercury</span>
-        <span class="p8card__desc">An AI-powered sign language interpreter. 1st Place, Senior Coding Category (North &amp; East Region), National Design Championship 2026.</span>
+        <span class="p8card__desc">An AI-powered sign language interpreter. Global 1st in Coding at the International Design Championship 2026, topping the North &amp; East region.</span>
         <span class="p8card__go">The Times of India &#8594;</span>
       </a>
     </div>
@@ -3558,7 +3656,7 @@ ul.globe-stops {
     <p>Engineering projects, 2024 to 2026</p>
   </div>
   <div class="stat reveal">
-    <div class="cmyk-num" data-count="11"><span class="paper">11</span><span class="plate plate-c" aria-hidden="true">11</span><span class="plate plate-m" aria-hidden="true">11</span><span class="plate plate-y" aria-hidden="true">11</span></div>
+    <div class="cmyk-num" data-count="14"><span class="paper">14</span><span class="plate plate-c" aria-hidden="true">14</span><span class="plate plate-m" aria-hidden="true">14</span><span class="plate plate-y" aria-hidden="true">14</span></div>
     <p>National and international recognitions</p>
   </div>
   <div class="stat reveal">
@@ -3645,7 +3743,24 @@ ul.globe-stops {
         <span>SHEETS / HR</span>
       </div>
     </div>
-    <div class="press-track" id="pressTrack"></div>
+    <div class="press-track" id="pressTrack">
+  <div class="static-list" data-static-fallback>
+    <ol>
+      <li><h3>GridSphere &#8212; Smart AI Microgrid <span>(2025–2026)</span></h3><p class="static-list__win"><strong>Top 5 · NIT Jamshedpur · Incubated at CIIC</strong></p><p>AI-enabled smart microgrid concept for regulation, fault and surge prevention, energy distribution and peer-to-peer energy trading. Top 5 at the Industry Academia Conclave 2025, NIT Jamshedpur; subsequently selected for startup incubation at CIIC, NIT Jamshedpur.</p><p class="static-list__tags">AI &#183; Energy systems &#183; Systems thinking &#183; Optimization &#183; Sustainable infrastructure &#183; Entrepreneurship</p></li>
+      <li><h3>CarbonRoute &#8212; Network-Level Logistics Intelligence <span>(2026)</span></h3><p>Transportation optimization across fleets, orders and depots, considering time, cost, emissions, distance and reliability, with proposed Pareto optimization, digital-twin disruption testing and counterfactual analysis; developed for Revenuecatshipathon.</p><p class="static-list__tags">Operations optimization &#183; Logistics intelligence &#183; Multi-objective decision making &#183; Sustainability</p></li>
+      <li><h3>PCB Inspector &#8212; Industrial PCB Vision &amp; Measurement System <span>(2026)</span></h3><p class="static-list__win"><strong>In collaboration with IIT Kharagpur</strong></p><p>Computer-vision-based PCB inspection using OpenCV and HD camera vision, configurable grid scanning, calibrated measurement, component location and coordinate extraction, with live coordinates available to robotic systems; this is in collaboration with IIT Kharagpur.</p><p class="static-list__tags">Industrial computer vision &#183; Precision measurement &#183; Automation &#183; Robotics</p></li>
+      <li><h3>Aegis Edge &#8212; Offline-First Edge AI Memory Infrastructure <span>(2026)</span></h3><p>Edge-intelligence system centered on local inference, offline operation, durable memory, peer reconciliation, policy-controlled data movement and autonomous degradation and recovery.</p><p class="static-list__tags">Edge AI &#183; Resilient computing &#183; Distributed systems &#183; Reliability engineering</p></li>
+      <li><h3>E-Commerce Fraud Detection Mechanism &#8212;  <span>(2025–2026)</span></h3><p class="static-list__win"><strong>First Position · Amazon AWS</strong></p><p>Fraud-detection mechanism focused on fraudulent product returns, treating returns as a risk-analysis problem and identifying suspicious behaviour and transaction patterns; recognized by Amazon AWS.</p><p class="static-list__tags">Risk analysis &#183; AI &#183; Pattern recognition &#183; Data-driven decision making</p></li>
+      <li><h3>TS-GLDC &#8212; Electricity-Free LPG Leak Detection System <span>(2026)</span></h3><p class="static-list__win"><strong>US$9,500 Emergent Ventures Grant · INSPIRE MANAK, DST &amp; NIF India</strong></p><p>Low-cost LPG safety device designed to detect gas leakage without conventional electrical power; developed in the INSPIRE MANAK context. This award is jointly executed by the Department of Science &amp; Technology (DST) and the National Innovation Foundation (NIF) - India.</p><p class="static-list__tags">Engineering design &#183; Safety innovation &#183; Resource-conscious engineering</p></li>
+      <li><h3>Kinexa &#8212; Assistive Technology <span>(2026)</span></h3><p class="static-list__win"><strong>Top 40 · Samsung Solve for Tomorrow India 2026</strong></p><p>Assistive-technology concept intended to serve as a communication bridge for deaf athletes; selected amongst Top40 at Samsung Solve for Tomorrow India 2026. Akshat is the youngest awardee in the history of Samsung Solve for Tomorrow India Chapter.</p><p class="static-list__tags">Human-centred engineering &#183; Assistive technology</p></li>
+      <li><h3>Eco-Friendly Waste Management Software &#8212;  <span>(2025)</span></h3><p class="static-list__win"><strong>Runner-up · Design Championship 2025</strong></p><p>Software addressing waste segregation into different categories; Runner-up, Design Championship 2025 Coding (ICT 360).</p><p class="static-list__tags">Software engineering &#183; Sustainability &#183; Environmental technology</p></li>
+      <li><h3>Cyberbullying Detection Concept &#8212;  <span>(2025)</span></h3><p class="static-list__win"><strong>Runner-up · SparkX, IIT Bombay Techfest 2025</strong></p><p>Web and machine-learning concept for identifying potentially harmful online interactions and providing an early-warning layer; Runner-up, SparkX at Techfest 2025 hosted by IIT Bombay.</p><p class="static-list__tags">Machine learning &#183; Web technology &#183; Applied AI</p></li>
+      <li><h3>Mercury &#8212; AI Sign Language Interpreter <span>(2026)</span></h3><p class="static-list__win"><strong>Global 1st, Coding · International Design Championship 2026</strong></p><p>AI-powered sign language interpreter using computer vision, machine learning and gesture recognition (Python, JavaScript, MediaPipe, ONNX Runtime, Three.js). Three classifiers read the same hand — a geometric signature, a 20,568-parameter network trained from scratch and exported to ONNX, and a nearest-neighbour vote over hands you record yourself — and their agreement drives a hold-to-commit stabiliser that builds the sentence before it is spoken. Global 1st in Coding at the International Design Championship 2026, topping the North &amp; East region.</p><p class="static-list__tags">Computer vision &#183; Machine learning &#183; Gesture recognition &#183; Assistive technology</p></li>
+      <li><h3>Blix Bot &#8212; Blixathon <span>(2024)</span></h3><p class="static-list__win"><strong>Runner-up · Best Innovation, IIT Bombay Techfest 2024</strong></p><p>Mobile robotic football-playing robot; Runner-up, Best Innovation Category, Blixathon, IIT Bombay Techfest 2024.</p><p class="static-list__tags">Robotics &#183; Engineering design &#183; Prototyping</p></li>
+    </ol>
+  </div>
+  
+  </div>
     <div class="press-bottom" aria-hidden="true">
       <span id="pressIndex">01 / 10</span>
       <div class="press-bottom__bar"><span id="pressBar"></span></div>
@@ -3660,11 +3775,35 @@ ul.globe-stops {
 <section class="wins" id="wins" data-screen-label="09 Wins">
   <span class="kicker kicker--m">09 — Awards, recognition &amp; milestones</span>
   <h2 class="display display--md" style="margin-top:22px">
-    <span class="reveal-line"><span>Eleven wins.</span></span>
+    <span class="reveal-line"><span>Fourteen wins.</span></span>
     <span class="reveal-line"><span>Three years.</span></span>
   </h2>
   <p class="wins__quote reveal">Youngest awardee in the history of Samsung Solve for Tomorrow India Chapter.<small>Kinexa · Top 40 · Samsung Solve for Tomorrow India 2026</small></p>
-  <div class="wins__cols" id="winsCols"></div>
+  <div class="wins__cols" id="winsCols">
+  <div class="static-list" data-static-fallback>
+    <section class="static-list__year"><h3>2024</h3><ul>
+      <li><strong>Runner-up</strong> &#8212; Best Innovation Category Award, Blixathon, IIT Bombay Techfest 2024 <span>(Blix Bot)</span></li>
+    </ul></section>
+    <section class="static-list__year"><h3>2025</h3><ul>
+      <li><strong>National Runner-up</strong> &#8212; Coding, International Design Championship 2025 (ICT 360) <span>(Eco-Friendly Waste Management Software)</span></li>
+      <li><strong>Top 5 · Honorary Awardee</strong> &#8212; Industry Academia Conclave, ITBI, NIT Jamshedpur — trophy and cash prize <span>(GridSphere)</span></li>
+      <li><strong>National Runner-up</strong> &#8212; SparkX, IIT Bombay Techfest 2025 <span>(Cyberbullying Detection Concept)</span></li>
+    </ul></section>
+    <section class="static-list__year"><h3>2026</h3><ul>
+      <li><strong>Global 1st</strong> &#8212; Coding, International Design Championship 2026 — also topped the North &amp; East region <span>(Mercury)</span></li>
+      <li><strong>US$9,500 Grant</strong> &#8212; Emergent Ventures, Mercatus Center at George Mason University <span>(TS-GLDC)</span></li>
+      <li><strong>INSPIRE MANAK</strong> &#8212; 2025 National Awardee, DST and NIF India (awarded 2026) <span>(TS-GLDC)</span></li>
+      <li><strong>Top 40</strong> &#8212; Samsung Solve for Tomorrow India 2026, FITT, IIT Delhi <span>(Kinexa)</span></li>
+      <li><strong>1st Place</strong> &#8212; Open Category, Amazon AWS Innovate X 2026 <span>(E-Commerce Fraud Detection Mechanism)</span></li>
+      <li><strong>5th Rank</strong> &#8212; Rhapsody 4.0 Coding Challenge, IISc Bengaluru — only school student in the ranking <span>(Open field)</span></li>
+      <li><strong>National Finalist</strong> &#8212; Economic Times AI Hackathon 2026 <span>(Trading intelligence platform for Indian traders)</span></li>
+      <li><strong>Campus Ambassador</strong> &#8212; IIT Bombay Techfest 2026 — among the top 300 ambassadors <span>(Techfest)</span></li>
+      <li><strong>Startup incubation</strong> &#8212; CIIC, NIT Jamshedpur (DST–NIDHI) — ₹5 lakh seed capital <span>(GridSphere)</span></li>
+      <li><strong>B rating (89/100)</strong> &#8212; M8ven Trust Index <span>(Independent trust scoring)</span></li>
+    </ul></section>
+  </div>
+  
+  </div>
 </section>
 
 <!-- ======================================================================
@@ -4101,7 +4240,7 @@ const PROJECTS = [
     id: "pcb",
     vis: "pcb",
     title: "PCB Inspector",
-    sub: "Industrial PCB Vision & Measurement System",
+    sub: "Industrial PCB Vision &amp; Measurement System",
     year: "2026",
     win: "In collaboration with IIT Kharagpur",
     desc: "Computer-vision-based PCB inspection using OpenCV and HD camera vision, configurable grid scanning, calibrated measurement, component location and coordinate extraction, with live coordinates available to robotic systems; this is in collaboration with IIT Kharagpur.",
@@ -4133,8 +4272,8 @@ const PROJECTS = [
     title: "TS-GLDC",
     sub: "Electricity-Free LPG Leak Detection System",
     year: "2026",
-    win: "US$9,500 Emergent Ventures Grant · INSPIRE MANAK, DST & NIF India",
-    desc: "Low-cost LPG safety device designed to detect gas leakage without conventional electrical power; developed in the INSPIRE MANAK context. This award is jointly executed by the Department of Science & Technology (DST) and the National Innovation Foundation (NIF) - India.",
+    win: "US$9,500 Emergent Ventures Grant · INSPIRE MANAK, DST &amp; NIF India",
+    desc: "Low-cost LPG safety device designed to detect gas leakage without conventional electrical power; developed in the INSPIRE MANAK context. This award is jointly executed by the Department of Science &amp; Technology (DST) and the National Innovation Foundation (NIF) - India.",
     tags: ["Engineering design", "Safety innovation", "Resource-conscious engineering"],
   },
   {
@@ -4173,8 +4312,8 @@ const PROJECTS = [
     title: "Mercury",
     sub: "AI Sign Language Interpreter",
     year: "2026",
-    win: "1st Place, Senior Coding (North & East) · National Design Championship 2026",
-    desc: "AI-powered sign language interpreter using computer vision, machine learning and gesture recognition (Python, JavaScript, MediaPipe, ONNX Runtime, Three.js). Three classifiers read the same hand — a geometric signature, a 20,568-parameter network trained from scratch and exported to ONNX, and a nearest-neighbour vote over hands you record yourself — and their agreement drives a hold-to-commit stabiliser that builds the sentence before it is spoken. 1st Place, Senior Coding Category (North & East Region), National Design Championship 2026.",
+    win: "Global 1st, Coding \u00b7 International Design Championship 2026",
+    desc: "AI-powered sign language interpreter using computer vision, machine learning and gesture recognition (Python, JavaScript, MediaPipe, ONNX Runtime, Three.js). Three classifiers read the same hand — a geometric signature, a 20,568-parameter network trained from scratch and exported to ONNX, and a nearest-neighbour vote over hands you record yourself — and their agreement drives a hold-to-commit stabiliser that builds the sentence before it is spoken. Global 1st in Coding at the International Design Championship 2026, topping the North &amp; East region.",
     tags: ["Computer vision", "Machine learning", "Gesture recognition", "Assistive technology"],
   },
   {
@@ -4189,31 +4328,43 @@ const PROJECTS = [
   },
 ];
 
+/* Roles and positions - not awards, so they are kept out of WINS and out of
+   the schema's award array. */
+const ROLES = [
+  { role: "AI Researcher \u00b7 External Collaborator", org: "CoE in Advanced Manufacturing Technology, IIT Kharagpur", when: "May \u2013 June 2026", note: "Machine vision for automated PCB inspection; invited by Prof. S. K. Pal." },
+  { role: "Founder", org: "GridSphere", when: "2025 \u2013 present", note: "Smart AI microgrid; incubated at CIIC, NIT Jamshedpur with \u20b95 lakh seed capital." },
+  { role: "Team Lead \u00b7 upcoming", org: "International Astronomical Search Collaboration (IASC), a NASA citizen science programme", when: "January 2027 campaign (4\u201328 Jan)", note: "Asteroid search over Pan-STARRS imagery; detections are reported to the Minor Planet Center." },
+  { role: "Intern", org: "Akshen Electric", when: "August 2026 \u2013 present", note: "EV two-wheeler market research and product validation." },
+];
+
 const WINS = [
   {
     year: "2024",
     items: [
-      { rank: "Runner-up", what: "Best Innovation Category, Blixathon, IIT Bombay Techfest 2024", proj: "Blix Bot" },
+      { rank: "Runner-up", what: "Best Innovation Category Award, Blixathon, IIT Bombay Techfest 2024", proj: "Blix Bot" },
     ],
   },
   {
     year: "2025",
     items: [
-      { rank: "Runner-up", what: "Design Championship 2025 Coding (ICT 360)", proj: "Eco-Friendly Waste Management Software" },
-      { rank: "Top 5", what: "Industry Academia Conclave 2025, NIT Jamshedpur", proj: "GridSphere" },
-      { rank: "Runner-up", what: "SparkX at Techfest 2025, hosted by IIT Bombay", proj: "Cyberbullying Detection Concept" },
-      { rank: "First Position", what: "Amazon AWS, 2025–2026", proj: "E-Commerce Fraud Detection Mechanism" },
+      { rank: "National Runner-up", what: "Coding, International Design Championship 2025 (ICT 360)", proj: "Eco-Friendly Waste Management Software" },
+      { rank: "Top 5 · Honorary Awardee", what: "Industry Academia Conclave, ITBI, NIT Jamshedpur \u2014 trophy and cash prize", proj: "GridSphere" },
+      { rank: "National Runner-up", what: "SparkX, IIT Bombay Techfest 2025", proj: "Cyberbullying Detection Concept" },
     ],
   },
   {
     year: "2026",
     items: [
-      { rank: "1st Place", what: "Senior Coding (North & East Region), National Design Championship 2026", proj: "Mercury" },
+      { rank: "Global 1st", what: "Coding, International Design Championship 2026 \u2014 also topped the North &amp; East region", proj: "Mercury" },
       { rank: "US$9,500 Grant", what: "Emergent Ventures, Mercatus Center at George Mason University", proj: "TS-GLDC" },
-      { rank: "INSPIRE MANAK", what: "Jointly executed by DST and NIF India", proj: "TS-GLDC" },
-      { rank: "Top 40", what: "Samsung Solve for Tomorrow India 2026", proj: "Kinexa" },
-      { rank: "5th Rank", what: "Rhapsody 4.0 Coding Challenge, IISc Bengaluru", proj: "Only school student in the ranking" },
-      { rank: "Startup incubation", what: "Selected at CIIC, NIT Jamshedpur", proj: "GridSphere" },
+      { rank: "INSPIRE MANAK", what: "2025 National Awardee, DST and NIF India (awarded 2026)", proj: "TS-GLDC" },
+      { rank: "Top 40", what: "Samsung Solve for Tomorrow India 2026, FITT, IIT Delhi", proj: "Kinexa" },
+      { rank: "1st Place", what: "Open Category, Amazon AWS Innovate X 2026", proj: "E-Commerce Fraud Detection Mechanism" },
+      { rank: "5th Rank", what: "Rhapsody 4.0 Coding Challenge, IISc Bengaluru \u2014 only school student in the ranking", proj: "Open field" },
+      { rank: "National Finalist", what: "Economic Times AI Hackathon 2026", proj: "Trading intelligence platform for Indian traders" },
+      { rank: "Campus Ambassador", what: "IIT Bombay Techfest 2026 \u2014 among the top 300 ambassadors", proj: "Techfest" },
+      { rank: "Startup incubation", what: "CIIC, NIT Jamshedpur (DST\u2013NIDHI) \u2014 \u20b95 lakh seed capital", proj: "GridSphere" },
+      { rank: "B rating (89/100)", what: "M8ven Trust Index", proj: "Independent trust scoring" },
     ],
   },
 ];
@@ -5130,7 +5281,7 @@ function initDesktop() {
   }
 
   /* ---- taskbar ---- */
-  bar.appendChild(el("button", { class: "start", type: "button", text: "AS.OS", onclick: () => Toast.show("AS.OS 1.1 — 7 runtimes mounted, 11 projects built, 11 wins registered.") }));
+  bar.appendChild(el("button", { class: "start", type: "button", text: "AS.OS", onclick: () => Toast.show("AS.OS 1.1 — 7 runtimes mounted, 11 projects built, 14 wins registered.") }));
   wins.forEach((rec) => {
     const label = rec.id === "meter" ? "meter" : rec.id;
     bar.appendChild(
@@ -7361,6 +7512,7 @@ function initProjects() {
   const sec = $("#work");
   const pin = $("#pressPin");
   const track = $("#pressTrack");
+  track.innerHTML = ""; /* drop the static fallback */
   const ghost = $("#pressGhost");
   const speedEl = $("#pressSpeed");
   const idxEl = $("#pressIndex");
@@ -7491,6 +7643,7 @@ function rosette(canvas, seed, hot) {
 
 function initWins() {
   const host = $("#winsCols");
+  host.innerHTML = ""; /* drop the static fallback before building the animated one */
   let seed = 3;
   WINS.forEach((y) => {
     const col = el("div", { class: "wins__year reveal" });
