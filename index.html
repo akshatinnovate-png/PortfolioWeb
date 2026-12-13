@@ -2955,6 +2955,27 @@ ul.globe-stops {
 .roles__list dd { margin: 0; padding: 4px 0 18px; border-bottom: 1px solid var(--divider); font-size: 15px; line-height: 1.55; }
 .roles__list dd b { display: block; font-size: 17px; }
 .roles__list dd span { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--n-600); margin: 2px 0 6px; }
+
+/* ==========================================================================
+   01g THE LAB
+   ========================================================================== */
+.lab { padding: 92px var(--gutter) 96px; background: var(--surface); border-top: 1px solid var(--divider); }
+.lab__inner { max-width: 1180px; margin: 0 auto; }
+.lab__h { margin: 16px 0 0; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.025em; }
+.lab__body { margin: 26px 0 0; max-width: 66ch; }
+.lab__body p { margin: 0 0 15px; font-size: 17px; line-height: 1.62; }
+.lab__lede { font-size: 19px !important; }
+.lab__turn { padding-left: 18px; border-left: 3px solid var(--magenta); font-style: italic; }
+.lab__fig { margin: 30px 0 0; }
+.lab__fig img { width: 100%; height: auto; display: block; border: 1px solid var(--divider); }
+.lab__fig figcaption { margin-top: 9px; font-family: var(--mono); font-size: 11.5px; color: var(--n-600); letter-spacing: .02em; }
+@media (min-width: 900px) {
+  .lab__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 54px; align-items: start; }
+  .lab .kicker, .lab__h, .lab__body { grid-column: 1; }
+  .lab__fig { grid-column: 2; }
+  .lab__fig:first-of-type { grid-row: 1 / span 3; margin-top: 4px; }
+  .lab__fig:last-of-type { grid-column: 1; margin-top: 34px; }
+}
 </style>
 <link rel="canonical" href="https://akshatinnovate-png.github.io/PortfolioWeb/">
 <meta name="author" content="Akshat Sarkar">
@@ -2993,7 +3014,8 @@ ul.globe-stops {
       {
         "@type": "EducationalOrganization",
         "name": "Gulmohur High School",
-        "address": "Jamshedpur, Jharkhand, India"
+        "address": "Jamshedpur, Jharkhand, India",
+        "description": "Class IX. Member of the TechBot Innovation Hub, opened in 2023 and described by the school as Jamshedpur's first AI and robotics lab, and of the Gulmohur Startup Studio (2026)."
       },
       {
         "@type": "CollegeOrUniversity",
@@ -3012,22 +3034,23 @@ ul.globe-stops {
     "award": [
       "Global 1st, Coding, International Design Championship 2026 (also topped the North & East region)",
       "Emergent Ventures Grant (US$9,500), Mercatus Center at George Mason University (2026)",
-      "INSPIRE MANAK 2025 National Awardee, DST and NIF India (awarded 2026)",
+      "INSPIRE MANAK 2025 National Awardee, DST and NIF India (awarded 2026), with a Rs 10,000 development grant",
       "Top 40 Finalist, Samsung Solve for Tomorrow India 2026, FITT, IIT Delhi",
-      "1st Place, Open Category, Amazon AWS Innovate X (2026)",
+      "1st Place, Open Category, Amazon AWS Innovate X (2026), from over 60,000 entries",
       "5th Rank, Rhapsody 4.0 Coding Challenge, IISc Bengaluru (2026) - only school student in the ranking",
       "National Finalist, Economic Times AI Hackathon (2026)",
       "Campus Ambassador, IIT Bombay Techfest 2026 - among the top 300 ambassadors",
       "Startup incubation and Rs 5 lakh seed capital, CIIC, NIT Jamshedpur (DST-NIDHI), 2026",
       "B rating (89/100), M8ven Trust Index (2026)",
-      "National Runner-up, Coding, International Design Championship 2025 (ICT 360)",
+      "National Runner-up, Middle Coding Category, International Design Championship 2025 (ICT 360)",
       "Top 5 and Honorary Awardee, Industry Academia Conclave, ITBI, NIT Jamshedpur (2025)",
       "National Runner-up, SparkX, IIT Bombay Techfest (2025)",
       "Runner-up, Best Innovation Category Award, Blixathon, IIT Bombay Techfest (2024)"
     ],
     "sameAs": [
       "https://github.com/akshatinnovate-png",
-      "https://www.linkedin.com/in/akshat-sarkar-533920436/"
+      "https://www.linkedin.com/in/akshat-sarkar-533920436/",
+      "https://gulmohurschool.org/inside-gulmohur/from-classroom-innovation-to-global-recognition/"
     ],
     "subjectOf": [
       {
@@ -3506,6 +3529,42 @@ ul.globe-stops {
 </section>
 
 <!-- ======================================================================
+     01g THE LAB — TechBot Innovation Hub. Static, no JS, no .reveal.
+     ====================================================================== -->
+<section class="lab" id="lab" data-screen-label="01g The lab">
+  <div class="lab__inner">
+    <span class="kicker kicker--m">01g &#8212; Where it started</span>
+    <h2 class="lab__h">He didn&#8217;t know<br>what a breadboard was.</h2>
+
+    <div class="lab__body">
+      <p class="lab__lede">In 2023 Gulmohur High School opened the <strong>TechBot Innovation Hub</strong> &#8212; by the school&#8217;s account, <strong>Jamshedpur&#8217;s first AI and robotics lab</strong>. It exists in part because a Class VI student kept asking for it.</p>
+
+      <p>He was eleven. A breadboard, as far as he could tell, was a plastic rectangle with holes drilled in it at random &#8212; decoration, basically, something that made a project look like electronics. Then he met a circuit diagram with three wires running to the same point.</p>
+
+      <p>That could not be right. Three wires, one hole. He took it to a teacher, who was about as new to the lab as he was, and who studied it for a while and reached the obvious conclusion: the diagram was wrong.</p>
+
+      <p>It was not wrong. The holes are not random &#8212; each rail is a strip of metal underneath, and every hole along it is already the same electrical point. Three wires to one node is not a mistake; it is the entire reason the board exists. Nobody in the room knew that yet, because the room was three weeks old.</p>
+
+      <p class="lab__turn">That is the useful part of the story. The lab was not a place where someone handed him the answer. It was a place where the answer was not known, and had to be gone and found.</p>
+
+      <p>Three years on, the projects that came out of it have carried a US$9,500 Emergent Ventures grant, a national INSPIRE MANAK award, and a first place in coding at an international championship. In 2026 the school added the <strong>Gulmohur Startup Studio</strong>, a student entrepreneurship platform; he plans to bring other students from it into his own venture.</p>
+    </div>
+
+    <figure class="lab__fig">
+      <img src="archive/lab/techbot-inauguration-2023-akshat.jpg" width="1080" height="715" loading="lazy"
+           alt="Inauguration of the TechBot Innovation Hub at Gulmohur High School, Jamshedpur, 2023. Akshat Sarkar, then in Class VI, is circled in the right foreground presenting a student-built project to visiting officials." />
+      <figcaption>TechBot Innovation Hub, 2023 &#8212; the inauguration. Akshat, then Class VI, presenting to the visiting officials.</figcaption>
+    </figure>
+
+    <figure class="lab__fig">
+      <img src="archive/lab/techbot-lab-session-akshat.jpg" width="1080" height="611" loading="lazy"
+           alt="A working session inside the TechBot Innovation Hub, Jamshedpur's first AI and robotics lab. Akshat Sarkar is circled at the near table with a laptop." />
+      <figcaption>Inside the Hub &#8212; Jamshedpur&#8217;s first AI and robotics lab, by the school&#8217;s account.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================================================================
      01d PRESS ARCHIVE — entry point
      ====================================================================== -->
 <section class="arch" id="archive" data-screen-label="01d Press archive">
@@ -3785,16 +3844,16 @@ ul.globe-stops {
       <li><strong>Runner-up</strong> &#8212; Best Innovation Category Award, Blixathon, IIT Bombay Techfest 2024 <span>(Blix Bot)</span></li>
     </ul></section>
     <section class="static-list__year"><h3>2025</h3><ul>
-      <li><strong>National Runner-up</strong> &#8212; Coding, International Design Championship 2025 (ICT 360) <span>(Eco-Friendly Waste Management Software)</span></li>
+      <li><strong>National Runner-up</strong> &#8212; Middle Coding Category, International Design Championship 2025 (ICT 360) <span>(AR/VR waste identification and sorting model)</span></li>
       <li><strong>Top 5 · Honorary Awardee</strong> &#8212; Industry Academia Conclave, ITBI, NIT Jamshedpur — trophy and cash prize <span>(GridSphere)</span></li>
       <li><strong>National Runner-up</strong> &#8212; SparkX, IIT Bombay Techfest 2025 <span>(Cyberbullying Detection Concept)</span></li>
     </ul></section>
     <section class="static-list__year"><h3>2026</h3><ul>
       <li><strong>Global 1st</strong> &#8212; Coding, International Design Championship 2026 — also topped the North &amp; East region <span>(Mercury)</span></li>
       <li><strong>US$9,500 Grant</strong> &#8212; Emergent Ventures, Mercatus Center at George Mason University <span>(TS-GLDC)</span></li>
-      <li><strong>INSPIRE MANAK</strong> &#8212; 2025 National Awardee, DST and NIF India (awarded 2026) <span>(TS-GLDC)</span></li>
+      <li><strong>INSPIRE MANAK</strong> &#8212; 2025 National Awardee, DST and NIF India (awarded 2026) — with a ₹10,000 development grant <span>(TS-GLDC)</span></li>
       <li><strong>Top 40</strong> &#8212; Samsung Solve for Tomorrow India 2026, FITT, IIT Delhi <span>(Kinexa)</span></li>
-      <li><strong>1st Place</strong> &#8212; Open Category, Amazon AWS Innovate X 2026 <span>(E-Commerce Fraud Detection Mechanism)</span></li>
+      <li><strong>1st Place</strong> &#8212; Open Category, Amazon AWS Innovate X 2026 — from over 60,000 entries <span>(E-Commerce Fraud Detection Mechanism)</span></li>
       <li><strong>5th Rank</strong> &#8212; Rhapsody 4.0 Coding Challenge, IISc Bengaluru — only school student in the ranking <span>(Open field)</span></li>
       <li><strong>National Finalist</strong> &#8212; Economic Times AI Hackathon 2026 <span>(Trading intelligence platform for Indian traders)</span></li>
       <li><strong>Campus Ambassador</strong> &#8212; IIT Bombay Techfest 2026 — among the top 300 ambassadors <span>(Techfest)</span></li>
@@ -4347,7 +4406,7 @@ const WINS = [
   {
     year: "2025",
     items: [
-      { rank: "National Runner-up", what: "Coding, International Design Championship 2025 (ICT 360)", proj: "Eco-Friendly Waste Management Software" },
+      { rank: "National Runner-up", what: "Middle Coding Category, International Design Championship 2025 (ICT 360)", proj: "AR/VR waste identification and sorting model" },
       { rank: "Top 5 · Honorary Awardee", what: "Industry Academia Conclave, ITBI, NIT Jamshedpur \u2014 trophy and cash prize", proj: "GridSphere" },
       { rank: "National Runner-up", what: "SparkX, IIT Bombay Techfest 2025", proj: "Cyberbullying Detection Concept" },
     ],
@@ -4357,9 +4416,9 @@ const WINS = [
     items: [
       { rank: "Global 1st", what: "Coding, International Design Championship 2026 \u2014 also topped the North &amp; East region", proj: "Mercury" },
       { rank: "US$9,500 Grant", what: "Emergent Ventures, Mercatus Center at George Mason University", proj: "TS-GLDC" },
-      { rank: "INSPIRE MANAK", what: "2025 National Awardee, DST and NIF India (awarded 2026)", proj: "TS-GLDC" },
+      { rank: "INSPIRE MANAK", what: "2025 National Awardee, DST and NIF India (awarded 2026) \u2014 with a \u20b910,000 development grant", proj: "TS-GLDC" },
       { rank: "Top 40", what: "Samsung Solve for Tomorrow India 2026, FITT, IIT Delhi", proj: "Kinexa" },
-      { rank: "1st Place", what: "Open Category, Amazon AWS Innovate X 2026", proj: "E-Commerce Fraud Detection Mechanism" },
+      { rank: "1st Place", what: "Open Category, Amazon AWS Innovate X 2026 \u2014 from over 60,000 entries", proj: "E-Commerce Fraud Detection Mechanism" },
       { rank: "5th Rank", what: "Rhapsody 4.0 Coding Challenge, IISc Bengaluru \u2014 only school student in the ranking", proj: "Open field" },
       { rank: "National Finalist", what: "Economic Times AI Hackathon 2026", proj: "Trading intelligence platform for Indian traders" },
       { rank: "Campus Ambassador", what: "IIT Bombay Techfest 2026 \u2014 among the top 300 ambassadors", proj: "Techfest" },
