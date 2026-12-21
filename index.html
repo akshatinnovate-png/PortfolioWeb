@@ -2976,6 +2976,137 @@ ul.globe-stops {
   .lab__fig:first-of-type { grid-row: 1 / span 3; margin-top: 4px; }
   .lab__fig:last-of-type { grid-column: 1; margin-top: 34px; }
 }
+
+/* --------------------------------------------------------------------------
+   09c Writing — essays. Static, no JS, no .reveal: readable without scripts.
+   -------------------------------------------------------------------------- */
+
+.writing { padding: 0 var(--gutter) 140px; }
+
+.writing__intro {
+  margin: 34px 0 0;
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.5;
+  color: var(--n-800);
+}
+
+.writing__post {
+  margin-top: 64px;
+  padding-top: 34px;
+  border-top: 1px solid var(--divider);
+}
+
+.writing__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--n-600);
+}
+
+.writing__meta i { font-style: normal; color: var(--n-400); }
+
+.writing__title {
+  margin: 18px 0 0;
+  max-width: 20ch;
+  font-size: clamp(38px, 5.4vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  font-variation-settings: "opsz" 60;
+}
+
+.writing__standfirst {
+  margin: 22px 0 0;
+  max-width: 48ch;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.34;
+  color: var(--n-700);
+  font-style: italic;
+}
+
+.writing__body {
+  margin-top: 46px;
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.62;
+  color: var(--n-900);
+}
+
+/* Text keeps a reading measure; figures are allowed to run wider. */
+.writing__body > p,
+.writing__body > h4 { max-width: 66ch; }
+
+.writing__body p { margin: 0 0 1.25em; }
+
+.writing__body h4 {
+  margin: 2.2em 0 0.8em;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-700);
+  font-weight: 600;
+}
+
+.writing__body strong { font-weight: 700; }
+
+.writing__pull {
+  margin: 1.8em 0;
+  max-width: 56ch;
+  padding: 0 0 0 22px;
+  border-left: 3px solid var(--magenta);
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.writing__fig { margin: 2.6em 0; max-width: 940px; }
+
+.writing__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--divider);
+  background: var(--surface);
+}
+
+.writing__fig figcaption {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--n-600);
+}
+
+.writing__fig--portrait img { max-height: 70vh; width: auto; max-width: 100%; }
+
+.writing__end {
+  margin-top: 2.4em;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--n-600);
+}
+
+.writing__end a { color: var(--c-700); }
+
+@media (max-width: 640px) {
+  .writing__post { margin-top: 44px; }
+  .writing__body { margin-top: 34px; }
+  .writing__pull { padding-left: 16px; }
+}
 </style>
 <link rel="canonical" href="https://akshatinnovate-png.github.io/PortfolioWeb/">
 <meta name="author" content="Akshat Sarkar">
@@ -3345,6 +3476,7 @@ ul.globe-stops {
   <a href="#reach" data-label="07 Reach"></a>
   <a href="#work" data-label="08 Projects"></a>
   <a href="#wins" data-label="09 Wins"></a>
+  <a href="#writing" data-label="09c Writing"></a>
   <a href="#path" data-label="10 Trajectory"></a>
   <a href="#contact" data-label="11 Contact"></a>
 </nav>
@@ -3715,7 +3847,7 @@ ul.globe-stops {
     <p>Engineering projects, 2024 to 2026</p>
   </div>
   <div class="stat reveal">
-    <div class="cmyk-num" data-count="14"><span class="paper">14</span><span class="plate plate-c" aria-hidden="true">14</span><span class="plate plate-m" aria-hidden="true">14</span><span class="plate plate-y" aria-hidden="true">14</span></div>
+    <div class="cmyk-num" data-count="15"><span class="paper">15</span><span class="plate plate-c" aria-hidden="true">15</span><span class="plate plate-m" aria-hidden="true">15</span><span class="plate plate-y" aria-hidden="true">15</span></div>
     <p>National and international recognitions</p>
   </div>
   <div class="stat reveal">
@@ -3834,7 +3966,7 @@ ul.globe-stops {
 <section class="wins" id="wins" data-screen-label="09 Wins">
   <span class="kicker kicker--m">09 — Awards, recognition &amp; milestones</span>
   <h2 class="display display--md" style="margin-top:22px">
-    <span class="reveal-line"><span>Fourteen wins.</span></span>
+    <span class="reveal-line"><span>Fifteen wins.</span></span>
     <span class="reveal-line"><span>Three years.</span></span>
   </h2>
   <p class="wins__quote reveal">Youngest awardee in the history of Samsung Solve for Tomorrow India Chapter.<small>Kinexa · Top 40 · Samsung Solve for Tomorrow India 2026</small></p>
@@ -3849,6 +3981,7 @@ ul.globe-stops {
       <li><strong>National Runner-up</strong> &#8212; SparkX, IIT Bombay Techfest 2025 <span>(Cyberbullying Detection Concept)</span></li>
     </ul></section>
     <section class="static-list__year"><h3>2026</h3><ul>
+      <li><strong>3rd Place</strong> &#8212; Perfios Agentic AI in BFSI Hackathon, IIT Bombay Techfest 2026 &#8212; &#8377;30,000 prize and an internship offer <span>(Sutradhar)</span></li>
       <li><strong>Global 1st</strong> &#8212; Coding, International Design Championship 2026 — also topped the North &amp; East region <span>(Mercury)</span></li>
       <li><strong>US$9,500 Grant</strong> &#8212; Emergent Ventures, Mercatus Center at George Mason University <span>(TS-GLDC)</span></li>
       <li><strong>INSPIRE MANAK</strong> &#8212; 2025 National Awardee, DST and NIF India (awarded 2026) — with a ₹10,000 development grant <span>(TS-GLDC)</span></li>
@@ -4009,6 +4142,71 @@ ul.globe-stops {
       </li>
   </ul>
   <p class="press__more"><a href="archive.html" data-cursor="Open">See every clipping in the Press Archive &#8594;</a></p>
+</section>
+
+<!-- ======================================================================
+     09c WRITING
+     ====================================================================== -->
+<section class="writing" id="writing" data-screen-label="09c Writing">
+  <span class="kicker">09c &#8212; Writing</span>
+  <h2 class="display display--sm" style="margin-top:22px">Notes.</h2>
+  <p class="writing__intro">Occasional essays about building things and entering competitions that were not designed with me in mind.</p>
+
+  <article class="writing__post">
+    <p class="writing__meta"><time datetime="2026-12-21">21 December 2026</time> <i>&#183;</i> Competitions <i>&#183;</i> 3 min read</p>
+    <h3 class="writing__title">The open category</h3>
+    <p class="writing__standfirst">Most competitions put school students in a bracket with other school students. The ones worth entering don&#8217;t.</p>
+
+    <div class="writing__body">
+      <p>In December 2026, in a lecture hall at IIT Bombay, ten teams were left in the Perfios <em>Agentic AI in BFSI</em> hackathon. Five were from IITs. Four were from other engineering colleges. The tenth was me, on my own, still in school.</p>
+
+      <p>I came third.</p>
+
+      <p>That is the part worth writing about &#8212; not first. Third.</p>
+
+      <h4>Two kinds of competition</h4>
+
+      <p>There is a bracketed kind, where you are entered as a school student and judged against school students. And there is the open kind, where the form asks for your name and your project and never asks how old you are.</p>
+
+      <p>My results in those two kinds of competition look very different. In junior and school brackets I usually win outright. In open fields I place: third here, fifth in the Rhapsody 4.0 coding challenge at IISc Bengaluru, national runner-up at SparkX. On paper those are the worse results. They are the ones I would keep.</p>
+
+      <p class="writing__pull">A bracket tells you that you were impressive for your age. An open field just tells you where you came.</p>
+
+      <p>The reason is simple. When the bracket comes off, nobody is grading on a curve. The judges are not asking whether this is good for a fourteen-year-old. They are asking whether it works, whether the demo holds up, and whether you can answer the second question after the one you prepared for. Those are the only questions that will matter later, so I would rather find out now how I do against them.</p>
+
+      <h4>What actually decides it</h4>
+
+      <p>Not knowledge. The undergraduates and postgraduates in these rooms know more than I do about most things, and it is not close. I have lost rounds to people who were simply better prepared.</p>
+
+      <p>What decides a hackathon is scope. Most strong teams build the system they would be proud to show a professor: the dashboard, the three models, the architecture diagram. Then the clock runs out and nothing runs end to end.</p>
+
+      <p>Sutradhar, the entry that placed third, did one thing. Before an AI agent is allowed to make a payment, it checks three facts: that the agent is the one it claims to be, that it has the authority to spend that money, and that the spending matches the customer&#8217;s normal pattern. No dashboard. No model zoo. One question, answered before the transaction goes through.</p>
+
+      <figure class="writing__fig">
+        <img loading="lazy" src="blog/perfios-finalists-2026.jpg" width="1200" height="675" alt="Finalists of the Perfios Agentic AI in BFSI hackathon on stage with an oversized prize cheque at IIT Bombay Techfest 2026.">
+        <figcaption>The finalists, Perfios <em>Agentic AI in BFSI</em> hackathon, IIT Bombay Techfest 2026.</figcaption>
+      </figure>
+
+      <h4>The unglamorous part</h4>
+
+      <p>It is not a montage. You are the only person in the room in a school uniform. People address the person standing next to you. Conversations about your project happen slightly over your head until the thing actually runs, and then they happen very quickly. You travel a long way to lose sometimes, and you go back.</p>
+
+      <p>This was not the first one. It started with a runner-up at Blix-a-thon at Techfest in 2024, then SparkX the year after, then Rhapsody, then this. The pattern is not that I win everything. It is that the gap between where I place in a bracket and where I place in the open field keeps getting smaller.</p>
+
+      <figure class="writing__fig writing__fig--portrait">
+        <img loading="lazy" src="blog/perfios-certificate-venue-2026.jpg" width="900" height="1196" alt="Akshat Sarkar holding the certificate of excellence for third position outside the hackathon venue at IIT Bombay Techfest 2026.">
+        <figcaption>Third position, Agentic AI in BFSI. Techfest, IIT Bombay, December 2026.</figcaption>
+      </figure>
+
+      <h4>If you are in school and wondering</h4>
+
+      <p>Enter the open category. You will probably lose the first few, and losing to a final-year engineering student is not a verdict on you &#8212; it is information, and it is more precise information than winning a junior bracket will ever give you.</p>
+
+      <p>Build the smallest thing that fully answers the prompt, and make sure it runs on someone else&#8217;s laptop. Then go and stand in the room where nobody asks how old you are.</p>
+
+      <p class="writing__end">Written by Akshat Sarkar. The certificates and press coverage behind these results are in the <a href="archive.html">press archive</a>.</p>
+    </div>
+  </article>
 </section>
 
 <!-- ======================================================================
@@ -4414,6 +4612,7 @@ const WINS = [
   {
     year: "2026",
     items: [
+      { rank: "3rd Place", what: "Perfios Agentic AI in BFSI Hackathon, IIT Bombay Techfest 2026 \u2014 \u20b930,000 prize and an internship offer", proj: "Sutradhar" },
       { rank: "Global 1st", what: "Coding, International Design Championship 2026 \u2014 also topped the North &amp; East region", proj: "Mercury" },
       { rank: "US$9,500 Grant", what: "Emergent Ventures, Mercatus Center at George Mason University", proj: "TS-GLDC" },
       { rank: "INSPIRE MANAK", what: "2025 National Awardee, DST and NIF India (awarded 2026) \u2014 with a \u20b910,000 development grant", proj: "TS-GLDC" },
@@ -4463,6 +4662,7 @@ const TICKER = [
   ["5th Rank · Rhapsody 4.0, IISc Bengaluru", INK.magenta],
   ["Runner-up · Best Innovation, Blixathon, IIT Bombay Techfest 2024", INK.cyan],
   ["Runner-up · Design Championship 2025", INK.magenta],
+  ["3rd Place · Perfios Agentic AI in BFSI, IIT Bombay Techfest 2026", INK.yellow],
 ];
 
 /* ==========================================================================
