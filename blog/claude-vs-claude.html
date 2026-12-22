@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude vs Claude: the art of using AI · Akshat Sarkar</title>
+<meta name="description" content="When every team uses the same AI, what decides who wins? How to brief it, test it and defend what it builds.">
+<link rel="canonical" href="https://akshatinnovate-png.github.io/PortfolioWeb/blog/claude-vs-claude.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude vs Claude: the art of using AI · Akshat Sarkar">
+<meta property="og:description" content="When every team uses the same AI, what decides who wins? How to brief it, test it and defend what it builds.">
+<meta property="og:url" content="https://akshatinnovate-png.github.io/PortfolioWeb/blog/claude-vs-claude.html">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f3f2f2; --ink:#201e1d; --mid:#605d5d; --cyan:#006786; --magenta:#d6006c; --line:rgba(32,30,29,.16); --serif:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif); }
+  a { color:var(--cyan); }
+  header, main { max-width:820px; margin:0 auto; padding:24px 20px; }
+  header { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); font:500 13px var(--mono); }
+  header a { text-decoration:none; }
+  h1 { margin:36px 0 12px; font-size:clamp(36px,7vw,64px); line-height:1.05; letter-spacing:-.025em; }
+  h2 { margin:2em 0 .5em; font-size:25px; line-height:1.25; }
+  .meta { font:500 13px var(--mono); color:var(--mid); }
+  .posts { list-style:none; margin:40px 0; padding:0; border-top:1px solid var(--line); }
+  .posts a { display:block; padding:24px 0; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+  .posts strong { display:block; margin-top:6px; font-size:clamp(22px,4vw,30px); line-height:1.2; }
+  .posts a:hover strong, .posts a:focus-visible strong { color:var(--magenta); }
+  article p { max-width:66ch; }
+  figure { margin:2.2em 0; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { margin-top:8px; font:13px/1.5 var(--mono); color:var(--mid); }
+  blockquote { margin:1.8em 0; padding:2px 0 2px 20px; border-left:4px solid var(--magenta); font-size:23px; line-height:1.4; max-width:58ch; }
+  pre { margin:1.4em 0; padding:18px 20px; background:var(--ink); color:#f3f2f2; font:14px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .dia { margin:2.2em 0; padding:22px; background:#fff; border:1px solid var(--ink); }
+  .dia figcaption { margin:16px 0 0; }
+  .row { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .bx { padding:14px 16px; border:1px solid var(--ink); font-size:16px; line-height:1.4; background:var(--bg); }
+  .bx b { display:block; margin-bottom:4px; font:500 13px/1.4 var(--mono); }
+  .c { border-top:6px solid #0088b0; } .m { border-top:6px solid var(--magenta); } .y { border-top:6px solid #edbb00; } .k { border-top:6px solid var(--ink); }
+  @media (min-width:640px) { .six { grid-template-columns:repeat(3,1fr); } }
+  .two { display:grid; gap:22px; } @media (min-width:640px) { .two { grid-template-columns:1fr 1fr; } }
+  .two > div { display:grid; gap:10px; align-content:start; } .dn { text-align:center; font:500 16px/1 var(--mono); }
+  .bar { margin:0 0 12px; font:500 13px/1.5 var(--mono); } .bar i { display:block; height:20px; min-width:3px; background:#0088b0; } .bar.hot i { background:var(--magenta); }
+  .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:16px; line-height:1.45; } th,td { padding:11px 12px 11px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; } th { font:500 13px var(--mono); }
+  li { margin:.45em 0; max-width:64ch; }
+  .note { margin-top:3em; padding-top:16px; border-top:1px solid var(--line); font-size:15px; color:var(--mid); }
+</style>
+</head>
+<body>
+<header><a href="../blog.html">&larr; All posts</a><a href="../index.html">Portfolio</a></header>
+<main>
+<article>
+  <h1>Claude vs Claude: the art of using AI</h1>
+  <p class="meta"><time datetime="2026-12-22">22 December 2026</time> &middot; 7 min read</p>
+  <p>Look at almost any hackathon this decade and ask who wrote the code. Claude did, or some other AI did. On both sides.</p>
+  <p>So it isn&rsquo;t really participant vs participant any more. It is AI vs AI. Often it is literally <b>Claude vs Claude</b>.</p>
+  <p>Which raises the most interesting question in engineering right now: if two people use the same model, for the same number of hours, on the same problem, <b>why does one of them win?</b></p>
+  <p>The answer is the skill of using it. It is a real skill, most people don&rsquo;t know they lack it, and it decides results.</p>
+
+  <h2>The prompt that loses</h2>
+  <p>I have seen people pick the biggest model, set it to maximum effort, and type this:</p>
+  <pre>Make this project. op op op. no mistakes. fix all bugs.</pre>
+  <p>And they lose. They get AI slop: a purple gradient, six features nobody asked for, a dashboard of made-up numbers, and code they can&rsquo;t explain. They also burn through their tokens to get it.</p>
+  <p>Look at what that prompt contains. It has no user, no problem, no limits and no way to tell whether the result is right. &ldquo;No mistakes&rdquo; is not an instruction, because the AI has no idea what you would count as a mistake. When you leave a blank, the model fills it with the average of everything it has seen. <b>Average is exactly what slop is.</b></p>
+
+  <figure class="dia">
+    <div class="two">
+      <div>
+        <div class="bx k"><b>Person A</b>&ldquo;Make it op, no mistakes&rdquo;</div><div class="dn">&darr;</div>
+        <div class="bx"><b>Same model, same hours</b>Guesses the user, the problem and the goal</div><div class="dn">&darr;</div>
+        <div class="bx k"><b>Slop</b>Looks finished. Falls apart at the first question.</div>
+      </div>
+      <div>
+        <div class="bx m"><b>Person B</b>Who it&rsquo;s for, what it must never do, how we will test it</div><div class="dn">&darr;</div>
+        <div class="bx"><b>Same model, same hours</b>Builds towards a target it can check</div><div class="dn">&darr;</div>
+        <div class="bx m"><b>A project</b>Smaller. Works. Can be defended.</div>
+      </div>
+    </div>
+    <figcaption>The model is the same in both columns. The person isn&rsquo;t.</figcaption>
+  </figure>
+
+  <h2>More power is not more skill</h2>
+  <p>Running the largest model at its highest setting for everything is a waste, unless you are writing software for a space mission. It is like taking a truck to buy milk. Match the effort to what goes wrong if the answer is bad.</p>
+  <div class="scroll"><table>
+    <tr><th>The job</th><th>What to use</th><th>Why</th></tr>
+    <tr><td>Rename things, fix a typo, write a small script</td><td>Small, fast model</td><td>You can see at once if it is wrong</td></tr>
+    <tr><td>Build a normal feature</td><td>Mid-size model, normal effort</td><td>This is most of the work</td></tr>
+    <tr><td>Design the system, find a strange bug</td><td>Large model, higher effort</td><td>A bad decision here costs days</td></tr>
+    <tr><td>Security, money, anything people&rsquo;s safety depends on</td><td>Large model, high effort, <b>and</b> separate checks</td><td>Being wrong is expensive, and no setting removes the need to test</td></tr>
+  </table></div>
+  <p>The tokens you save on the first two rows are the ones you will want at 3 a.m. for the third.</p>
+
+  <h2>How to brief an AI properly</h2>
+  <p>A good brief answers five questions. Here is the kind of brief I mean, for a payment-safety project:</p>
+  <pre>WHO: a bank deciding whether to trust a payment made by an AI agent.
+MUST: check who is acting, whether they were allowed, and whether this fits the customer.
+NEVER: tell the agent why it was blocked. It would learn to get around us.
+DONE: a tampered request, a replayed request and a lookalike shop name are all stopped, and a test proves each one.
+FIRST: don't write code yet. Tell me where this plan is weak.</pre>
+  <p>Read the last line again. It is the most useful line in the brief. The cheapest time to find a hole in your idea is before anything has been built on top of it.</p>
+  <p>Notice also that it isn&rsquo;t clever. There are no magic words. Prompting is just <b>thinking clearly, in writing</b>. If you can&rsquo;t write the brief, the AI isn&rsquo;t your problem. You don&rsquo;t know what you are making yet.</p>
+
+  <h2>The loop</h2>
+  <p>People who lose ask once and accept. People who win go around this loop many times.</p>
+  <figure class="dia">
+    <div class="row six">
+      <div class="bx c"><b>1. Decide</b>You choose the problem. Never hand this over.</div>
+      <div class="bx c"><b>2. Brief</b>Who, must, never, done.</div>
+      <div class="bx y"><b>3. Build small</b>One piece that runs, not the whole thing.</div>
+      <div class="bx m"><b>4. Attack it</b>Try to break it. Ask a fresh chat to break it too.</div>
+      <div class="bx m"><b>5. Understand</b>Explain it without looking. If you can&rsquo;t, go back.</div>
+      <div class="bx k"><b>6. Cut</b>Delete what doesn&rsquo;t help. Then go to 1.</div>
+    </div>
+    <figcaption>Steps 1, 5 and 6 are yours. They are also the steps most people skip.</figcaption>
+  </figure>
+  <p>Step 4 has a trick in it. Don&rsquo;t ask the chat that wrote the code whether the code is good. It is reading its own homework. Open a new one, give it only the code and the goal, and tell it to find the failure. Now it really is Claude vs Claude, and this time you win either way.</p>
+
+  <h2>What judges look for</h2>
+  <p>Judges know you used AI. They use it too. A beautiful screen used to prove effort, and now it proves nothing, because everyone has one. So they look for what the AI could not have given you.</p>
+  <div class="scroll"><table>
+    <tr><th>What they ask</th><th>What they are really checking</th></tr>
+    <tr><td>&ldquo;Why this problem?&rdquo;</td><td>Did you choose it, or did a chatbot?</td></tr>
+    <tr><td>&ldquo;What happens if I do this?&rdquo;</td><td>Did you ever try to break it?</td></tr>
+    <tr><td>&ldquo;Why this method and not a simpler one?&rdquo;</td><td>Do you understand it, or did you accept it?</td></tr>
+    <tr><td>&ldquo;Where does this number come from?&rdquo;</td><td>Is it real?</td></tr>
+    <tr><td>&ldquo;Who would use this?&rdquo;</td><td>Have you ever thought like a customer?</td></tr>
+  </table></div>
+  <p>That last one matters more than people expect. At the Perfios final, what the judges appreciated was that I looked at the problem the way a careful customer would. No model gave me that. You get it by thinking about people.</p>
+
+  <h2>A real example: Sutradhar</h2>
+  <p>Sutradhar is the project that finished third in that final. It checks payments made by AI agents before the money moves. <a href="https://github.com/akshatinnovate-png/Sutradhar-BFSI">The code is public</a>, so you can check everything here.</p>
+  <ul>
+    <li><b>It comes with a way to attack it.</b> There is an Attack Lab where you try to steal money from the fictional bank with forged, replayed and tampered requests. If you invite a judge to break your project, you had better have tried first.</li>
+    <li><b>The AI doesn&rsquo;t get the last word.</b> There is a floor of fixed safety rules the machine-learning model cannot talk its way past. Use AI for judgement. Use plain rules for the things that must never happen.</li>
+    <li><b>It labels its own weakness.</b> The test data is synthetic, and every results page says so, in capitals.</li>
+    <li><b>It publishes the number that hurts.</b> In my own results table, one simple tuned threshold costs less per thousand sessions than Sutradhar does. It is right there in the first table.</li>
+  </ul>
+  <figure>
+    <img src="../projects/sutradhar-lab.webp" width="1200" height="750" loading="lazy" alt="Sutradhar's Attack Lab, where forged and replayed payment requests are sent to a fictional bank and blocked.">
+    <figcaption>The Attack Lab. The bank, its customers and the money are fictional.</figcaption>
+  </figure>
+  <p>Why would anyone publish a result that makes them look worse? Because a judge who finds it alone stops trusting everything else. A judge who sees that you found it first starts trusting the rest. An AI will happily help you hide a bad number. Choosing not to is your job.</p>
+
+  <h2>The blunt truth</h2>
+  <p>Here is my opinion, without sugar. Within the next decade, every engineer will use AI, or be replaced by one who does.</p>
+  <p>Not because AI is smarter than them, but because the person next to them will finish in a day what takes them two weeks, and will spend the other nine working days making it better. Refusing to use AI out of pride is like refusing a calculator. You can do it. Nobody will wait for you.</p>
+  <p>But the opposite mistake is just as bad. If all you do is pass messages between a client and a chatbot, you are the easiest part to remove. The people who last will know enough to tell when the machine is wrong.</p>
+  <p>So learn the fundamentals <b>and</b> the tool. The fundamentals are how you catch it when it lies to you with total confidence, and it will.</p>
+
+  <h2>Why I think AI is a boon</h2>
+  <p>I am in Class 9, in Jamshedpur. Ten years ago, building a payment-security system with cryptographic signatures and a machine-learning model would have needed a team, a budget and probably a degree. I could enter that hackathon alone.</p>
+  <p>That is the real gift. AI didn&rsquo;t make the work easy. It made the work <b>possible for more people</b>. A student in a small town can now attempt what only a well-funded lab could attempt before. The gap between having an idea and holding a working version of it has never been smaller.</p>
+  <p>Which means ideas, taste, honesty and stubbornness now matter more than they ever did, because everything else can be generated.</p>
+  <p>Both sides have Claude. Be the reason yours wins.</p>
+
+  <p class="note">It would be silly to hide it in a post like this: I wrote this with Claude. The opinions and experiences are mine. The brief above is an example written for this post.</p>
+</article>
+</main>
+</body>
+</html>
