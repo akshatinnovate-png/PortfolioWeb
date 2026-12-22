@@ -1148,6 +1148,7 @@ p {
     translate: none;
     justify-content: center;
     margin-top: 24px;
+    flex-wrap: wrap;
   }
 }
 
@@ -2762,6 +2763,18 @@ ul.globe-stops {
 /* ==========================================================================
    01b THE GRANT — featured band
    ========================================================================== */
+/* ---- 50-second overview film ---- */
+.film { padding: 84px var(--gutter) 92px; background: var(--ink); color: var(--bg); }
+.film__inner { max-width: 1280px; margin: 0 auto; }
+.film__h { margin: 14px 0 30px; font-size: clamp(32px, 4.6vw, 68px); line-height: 1; letter-spacing: -0.03em; }
+.film .kicker { color: var(--c-400); }
+.film__frame { position: relative; aspect-ratio: 16 / 9; background: #000; box-shadow: -10px 0 0 var(--cyan), 10px 0 0 var(--magenta), 0 10px 0 var(--yellow); }
+.film__frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 700px) {
+  .film { padding: 56px var(--gutter) 64px; }
+  .film__frame { box-shadow: -5px 0 0 var(--cyan), 5px 0 0 var(--magenta), 0 5px 0 var(--yellow); }
+}
+
 .grant { position: relative; padding: 96px var(--gutter) 104px; background: var(--surface); }
 .grant__rule { height: 3px; background: var(--magenta); margin-bottom: 56px; }
 .grant__inner {
@@ -3292,6 +3305,18 @@ ul.globe-stops {
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Akshat Sarkar in 50 seconds",
+  "description": "50-second overview of Akshat Sarkar, a Class 9 student innovator from Jamshedpur: awards, the Emergent Ventures grant for TS-GLDC, 3rd place at the Perfios hackathon at IIT Bombay Techfest 2026, twelve projects and press coverage.",
+  "thumbnailUrl": "https://akshatinnovate-png.github.io/PortfolioWeb/video/overview-poster.jpg",
+  "contentUrl": "https://akshatinnovate-png.github.io/PortfolioWeb/video/akshat-sarkar-overview.mp4",
+  "uploadDate": "2026-12-22T00:00:00+05:30",
+  "duration": "PT50S"
+}
+</script>
 </head>
 <body class="is-booting">
 
@@ -3328,6 +3353,7 @@ ul.globe-stops {
 
 <nav class="sidenav" id="sidenav" aria-label="Sections">
   <a href="#top" data-label="01 Front page"></a>
+  <a href="#film" data-label="01a Film"></a>
   <a href="#stack" data-label="02 The desktop"></a>
   <a href="#languages" data-label="03 Languages"></a>
   <a href="#graph" data-label="04 Stack graph"></a>
@@ -3413,8 +3439,8 @@ ul.globe-stops {
       <span class="line cmyk-head"><span class="paper">&amp; Edge AI</span><span class="plate plate-c" aria-hidden="true">&amp; Edge AI</span><span class="plate plate-m" aria-hidden="true">&amp; Edge AI</span><span class="plate plate-y" aria-hidden="true">&amp; Edge AI</span></span>
     </h1>
     <div class="hero__play">
-      <a class="btn btn--magenta" href="#terminal" data-cursor="Run">Run the Terminal</a>
-      <a class="btn btn--magenta" href="#terminal" aria-label="Run the terminal" data-cursor="Run">&#9654;</a>
+      <a class="btn btn--magenta" href="#film" data-film data-cursor="Play">&#9654; Watch in 50 seconds</a>
+      <a class="btn" href="#terminal" data-cursor="Run">Run the Terminal</a>
     </div>
   </div>
 
@@ -3432,6 +3458,22 @@ ul.globe-stops {
 <div class="ticker" aria-hidden="true">
   <div class="ticker__track" id="ticker"></div>
 </div>
+
+<!-- ======================================================================
+     01a THE FILM — 50-second overview. Static, plays without JS.
+     ====================================================================== -->
+<section class="film" id="film" data-screen-label="01a Film">
+  <div class="film__inner">
+    <span class="kicker">01a &#8212; The film</span>
+    <h2 class="film__h">Akshat in 50 seconds.</h2>
+    <div class="film__frame">
+      <video id="filmVideo" controls playsinline preload="none" width="1920" height="1080" poster="video/overview-poster.jpg" aria-label="50-second overview of Akshat Sarkar: awards, the Emergent Ventures grant, IIT Bombay Techfest 2026, twelve projects and press coverage. Music only; all information is shown as on-screen text.">
+        <source src="video/akshat-sarkar-overview-720.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="video/akshat-sarkar-overview.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
 
 <!-- ======================================================================
      01b THE GRANT
@@ -8055,6 +8097,16 @@ function boot() {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 
+</script>
+<script>
+/* hero button: jump to the film and start it */
+document.querySelectorAll("[data-film]").forEach((a) =>
+  a.addEventListener("click", () => {
+    const v = document.getElementById("filmVideo");
+    const p = v && v.play();
+    if (p) p.catch(() => {});
+  })
+);
 </script>
 </body>
 </html>
