@@ -83,3 +83,12 @@ body.in-stack :is(.sidenav,.regmark,.topnav){opacity:0!important;pointer-events:
 @media (min-width:1000px) and (min-height:700px){.sx .pj{position:sticky;top:0;height:100vh;display:grid;align-items:center}.sx .pj__in{padding:0}}
 @media (max-width:999px){.sx .pj__in{grid-template-columns:minmax(0,1fr);padding:64px 0 72px;gap:34px}.sx .pj__stamp{width:min(74%,340px)}.sx .demo{padding:18px}.sx .seg legend{float:none;width:100%}.sx .case__cols{grid-template-columns:1fr}.sx-rail{display:none}}
 @media (prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}
+
+/* one card for the nine projects without their own */
+.sx .nine{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:3.5%;background:#EFE6D2;border-radius:3px}.sx .nine::before{z-index:-1}
+.sx .nine button{display:block;padding:2px;border:0;background:none;transition:transform .35s var(--ease)}.sx .nine svg{display:block;width:100%;height:auto;font-family:var(--text);filter:drop-shadow(0 1px 1px rgba(20,24,34,.35))}.sx .nine .st{font-family:var(--display)}
+.sx .nine button:hover{transform:scale(1.05)}.sx .nine button[aria-pressed=true]{position:relative;z-index:2;transform:scale(1.2) rotate(5deg)}.sx .nine button[aria-pressed=true] svg{filter:drop-shadow(0 9px 10px rgba(10,14,22,.55))}
+.sx .more{display:grid;gap:14px}.sx .more li{max-width:600px;padding:22px 26px;background:var(--paper);color:var(--i);border-radius:6px}.sx .more h4{margin:0 0 6px;font:400 clamp(28px,2.6vw,38px)/1.05 var(--display)}.sx .more .more__win{margin-bottom:10px;font-weight:650;color:#A3124E}.sx .more__win span{display:block;font-weight:500;color:#525B69}
+.sx.js .more li{grid-area:1/1;visibility:hidden;opacity:0}.sx.js .more li.now{visibility:visible;opacity:1}.sx.anim .more li.now{animation:sxrise .4s var(--ease)}
+.sx:not(.js) .pj--more{position:static;height:auto;padding:60px 0}
+@media (max-width:999px){.sx .pj__stamp.nine{width:min(100%,400px)}}
