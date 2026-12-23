@@ -11,55 +11,22 @@
 <meta property="og:description" content="Blog posts by Akshat Sarkar.">
 <meta property="og:url" content="https://akshatinnovate-png.github.io/PortfolioWeb/blog.html">
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#f3f2f2; --ink:#201e1d; --mid:#605d5d; --cyan:#006786; --magenta:#d6006c; --line:rgba(32,30,29,.16); --serif:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",monospace; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif); }
-  a { color:var(--cyan); }
-  header, main { max-width:820px; margin:0 auto; padding:24px 20px; }
-  header { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); font:500 13px var(--mono); }
-  header a { text-decoration:none; }
-  h1 { margin:36px 0 12px; font-size:clamp(36px,7vw,64px); line-height:1.05; letter-spacing:-.025em; }
-  h2 { margin:2em 0 .5em; font-size:25px; line-height:1.25; }
-  .meta { font:500 13px var(--mono); color:var(--mid); }
-  .posts { list-style:none; margin:40px 0; padding:0; border-top:1px solid var(--line); }
-  .posts a { display:block; padding:24px 0; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
-  .posts strong { display:block; margin-top:6px; font-size:clamp(22px,4vw,30px); line-height:1.2; }
-  .posts a:hover strong, .posts a:focus-visible strong { color:var(--magenta); }
-  article p { max-width:66ch; }
-  figure { margin:2.2em 0; }
-  figure img { display:block; width:100%; height:auto; }
-  figcaption { margin-top:8px; font:13px/1.5 var(--mono); color:var(--mid); }
-</style>
+<link rel="stylesheet" href="blog/notes.css">
 </head>
-<body>
-<header><b>Akshat Sarkar</b><a href="index.html">&larr; Back to portfolio</a></header>
+<body class="room">
 <main>
-  <h1>Blog</h1>
-  <!-- Newest first. Each post is its own page in blog/. -->
-  <ul class="posts">
-    <li><a href="blog/my-friend-copied-my-website.html">
-      <span class="meta"><time datetime="2026-12-23">23 December 2026</time> &middot; 3 min read</span>
-      <strong>My friend copied my website, so I copied his</strong>
-    </a></li>
-    <li><a href="blog/funded-before-it-exists.html">
-      <span class="meta"><time datetime="2026-12-22">22 December 2026</time> &middot; 4 min read</span>
-      <strong>I got $9,500 for something that doesn&rsquo;t exist yet</strong>
-    </a></li>
-    <li><a href="blog/claude-vs-claude.html">
-      <span class="meta"><time datetime="2026-12-22">22 December 2026</time> &middot; 7 min read</span>
-      <strong>Claude vs Claude: the art of using AI</strong>
-    </a></li>
-    <li><a href="blog/iit-se-bacche-aa-rahe-hain.html">
-      <span class="meta"><time datetime="2026-12-22">22 December 2026</time> &middot; 5 min read</span>
-      <strong>IIT se bacche aa rahe hain</strong>
-    </a></li>
-    <li><a href="blog/competing-against-iits.html">
-      <span class="meta">First blog &middot; <time datetime="2026-12-21">21 December 2026</time></span>
-      <strong>Competing against IITs while still in school</strong>
-    </a></li>
-  </ul>
+<div class="board"><canvas aria-hidden="true"></canvas><div class="board__top"><a href="index.html">Back to portfolio</a></div>
+  <div class="board__txt"><h1>Blog</h1><p>Akshat Sarkar, Class 9. Pick up a notebook to read it.</p></div></div>
+<div class="tray"><span>Draw on the board</span><button type="button" class="chalk" style="--k:#fff" data-c="#fff" aria-pressed="true" aria-label="White chalk"></button><button type="button" class="chalk" style="--k:#FFE27A" data-c="#FFE27A" aria-pressed="false" aria-label="Yellow chalk"></button><button type="button" class="chalk" style="--k:#FF9CC0" data-c="#FF9CC0" aria-pressed="false" aria-label="Pink chalk"></button><button type="button" class="chalk" style="--k:#8FDCFF" data-c="#8FDCFF" aria-pressed="false" aria-label="Blue chalk"></button><button type="button" class="dust">Wipe it</button></div>
+<!-- Newest first. Each post is its own page in blog/. Its cover drawing is in ART in blog/notes.js. -->
+<ul class="books">
+  <li><a class="book" style="--c:#E0457B" href="blog/my-friend-copied-my-website.html"><span class="cov"><span class="tag"><span><i>Name</i> Akshat Sarkar</span><span><i>Class</i> 9</span><strong>My friend copied my website, so I copied his</strong><span><time datetime="2026-12-23">23 December 2026</time> &middot; 3 min read</span></span></span></a></li>
+  <li><a class="book" style="--c:#F08A24" href="blog/funded-before-it-exists.html"><span class="cov"><span class="tag"><span><i>Name</i> Akshat Sarkar</span><span><i>Class</i> 9</span><strong>I got $9,500 for something that doesn&rsquo;t exist yet</strong><span><time datetime="2026-12-22">22 December 2026</time> &middot; 4 min read</span></span></span></a></li>
+  <li><a class="book" style="--c:#6A4BD0" href="blog/claude-vs-claude.html"><span class="cov"><span class="tag"><span><i>Name</i> Akshat Sarkar</span><span><i>Class</i> 9</span><strong>Claude vs Claude: the art of using AI</strong><span><time datetime="2026-12-22">22 December 2026</time> &middot; 7 min read</span></span></span></a></li>
+  <li><a class="book" style="--c:#2F62C9" href="blog/iit-se-bacche-aa-rahe-hain.html"><span class="cov"><span class="tag"><span><i>Name</i> Akshat Sarkar</span><span><i>Class</i> 9</span><strong>IIT se bacche aa rahe hain</strong><span><time datetime="2026-12-22">22 December 2026</time> &middot; 5 min read</span></span></span></a></li>
+  <li><a class="book" style="--c:#23996B" href="blog/competing-against-iits.html"><span class="cov"><span class="tag"><span><i>Name</i> Akshat Sarkar</span><span><i>Class</i> 9</span><strong>Competing against IITs while still in school</strong><span>First blog &middot; <time datetime="2026-12-21">21 December 2026</time></span></span></span></a></li>
+</ul>
 </main>
+<script src="blog/notes.js"></script>
 </body>
 </html>

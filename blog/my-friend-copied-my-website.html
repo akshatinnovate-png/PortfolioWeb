@@ -11,48 +11,11 @@
 <meta property="og:description" content="Saharsh Kumar copied my structure, my graphics and my GitHub README. I got him back. A post about copying, credit and friendship.">
 <meta property="og:url" content="https://akshatinnovate-png.github.io/PortfolioWeb/blog/my-friend-copied-my-website.html">
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#f3f2f2; --ink:#201e1d; --mid:#605d5d; --cyan:#006786; --magenta:#d6006c; --line:rgba(32,30,29,.16); --serif:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",monospace; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif); }
-  a { color:var(--cyan); }
-  header, main { max-width:820px; margin:0 auto; padding:24px 20px; }
-  header { display:flex; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); font:500 13px var(--mono); }
-  header a { text-decoration:none; }
-  h1 { margin:36px 0 12px; font-size:clamp(36px,7vw,64px); line-height:1.05; letter-spacing:-.025em; }
-  h2 { margin:2em 0 .5em; font-size:25px; line-height:1.25; }
-  .meta { font:500 13px var(--mono); color:var(--mid); }
-  .posts { list-style:none; margin:40px 0; padding:0; border-top:1px solid var(--line); }
-  .posts a { display:block; padding:24px 0; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
-  .posts strong { display:block; margin-top:6px; font-size:clamp(22px,4vw,30px); line-height:1.2; }
-  .posts a:hover strong, .posts a:focus-visible strong { color:var(--magenta); }
-  article p { max-width:66ch; }
-  figure { margin:2.2em 0; }
-  figure img { display:block; width:100%; height:auto; }
-  figcaption { margin-top:8px; font:13px/1.5 var(--mono); color:var(--mid); }
-  blockquote { margin:1.8em 0; padding:2px 0 2px 20px; border-left:4px solid var(--magenta); font-size:23px; line-height:1.4; max-width:58ch; }
-  pre { margin:1.4em 0; padding:18px 20px; background:var(--ink); color:#f3f2f2; font:14px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
-  .dia { margin:2.2em 0; padding:22px; background:#fff; border:1px solid var(--ink); }
-  .dia figcaption { margin:16px 0 0; }
-  .row { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
-  .bx { padding:14px 16px; border:1px solid var(--ink); font-size:16px; line-height:1.4; background:var(--bg); }
-  .bx b { display:block; margin-bottom:4px; font:500 13px/1.4 var(--mono); }
-  .c { border-top:6px solid #0088b0; } .m { border-top:6px solid var(--magenta); } .y { border-top:6px solid #edbb00; } .k { border-top:6px solid var(--ink); }
-  @media (min-width:640px) { .six { grid-template-columns:repeat(3,1fr); } }
-  .two { display:grid; gap:22px; } @media (min-width:640px) { .two { grid-template-columns:1fr 1fr; } }
-  .two > div { display:grid; gap:10px; align-content:start; } .dn { text-align:center; font:500 16px/1 var(--mono); }
-  .bar { margin:0 0 12px; font:500 13px/1.5 var(--mono); } .bar i { display:block; height:20px; min-width:3px; background:#0088b0; } .bar.hot i { background:var(--magenta); }
-  .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:16px; line-height:1.45; } th,td { padding:11px 12px 11px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; } th { font:500 13px var(--mono); }
-  li { margin:.45em 0; max-width:64ch; }
-  .note { margin-top:3em; padding-top:16px; border-top:1px solid var(--line); font-size:15px; color:var(--mid); }
-  .sbs { display:grid; gap:18px; } @media (min-width:640px) { .sbs { grid-template-columns:1fr 1fr; } }
-  .cta { display:inline-block; margin:6px 0; padding:12px 18px; background:var(--magenta); color:#fff; text-decoration:none; font:500 15px var(--mono); }
-</style>
+<link rel="stylesheet" href="notes.css">
 </head>
-<body>
-<header><a href="../blog.html">&larr; All posts</a><a href="../index.html">Portfolio</a></header>
-<main>
+<body class="note" style="--c:#E0457B">
+<header class="nav"><a href="../blog.html">All posts</a><a href="../index.html">Portfolio</a></header>
+<main class="page">
 <article>
   <h1>My friend copied my website, so I copied his</h1>
   <p class="meta"><time datetime="2026-12-23">23 December 2026</time> &middot; 3 min read</p>
@@ -74,6 +37,7 @@
     </div>
     <figcaption>His, then mine. You&rsquo;ll notice I was very subtle about it.</figcaption>
   </figure>
+  <div class="toy" data-toy="copy" hidden></div>
   <p>The project section on my home page now has his full-screen colour pages, his giant postage stamps, his postmarks and his little side bar of stamps. The family inside my KinShield stamp is literally his drawing.</p>
   <p>I did have permission. That makes it a much worse revenge story, but a better friendship.</p>
 
@@ -104,14 +68,17 @@
   <h2>Why this is a good thing</h2>
   <p>People talk about copying as if it&rsquo;s always bad. Copying a stranger and hiding it is bad. This is something else.</p>
   <p>When a friend copies you, he&rsquo;s telling you that you made something worth having. When he makes it better, he&rsquo;s telling you that you aren&rsquo;t finished. Then it&rsquo;s your turn.</p>
-  <blockquote>He copied my site and made his better. I copied his and made mine better. Nobody lost.</blockquote>
+    <div class="toy" data-toy="turns" hidden></div>
+<blockquote>He copied my site and made his better. I copied his and made mine better. Nobody lost.</blockquote>
   <p>A rival wants you to stop. A friend wants you to keep going, so that he has somebody to beat. I&rsquo;d pick the second one every time.</p>
   <p>There are only three rules, really: ask, give credit, and add something of your own. The stamps are his idea. The medals you can throw around, the face made of dots and the spinning newspapers are mine.</p>
   <p>So he knows exactly what to copy next.</p>
   <p>Your move, Saharsh.</p>
 
-  <p class="note">The stamp-style project pages are adapted from <a href="https://saharshkumar7.github.io/">saharshkumar7.github.io</a> with Saharsh&rsquo;s permission. I wrote this with Claude, which was also used to commit the crime.</p>
+  <p class="end">The stamp-style project pages are adapted from <a href="https://saharshkumar7.github.io/">saharshkumar7.github.io</a> with Saharsh&rsquo;s permission. I wrote this with Claude, which was also used to commit the crime.</p>
 </article>
+<a class="next" style="--nc:#F08A24" href="funded-before-it-exists.html"><div><span>Turn the page</span><strong>I got $9,500 for something that doesn&rsquo;t exist yet</strong></div></a>
 </main>
+<script src="notes.js"></script>
 </body>
 </html>
