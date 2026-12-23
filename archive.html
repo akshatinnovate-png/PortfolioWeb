@@ -6,71 +6,46 @@
 <title>Press Archive · Akshat Sarkar</title>
 <meta name="description" content="A digital archive of newspaper and media coverage of Akshat Sarkar, developer of TS-GLDC and Mercury.">
 <link rel="canonical" href="https://akshatinnovate-png.github.io/PortfolioWeb/archive.html">
-<style>
-  :root { --ink:#111; --mid:#555; --line:#ccc; --bg:#fff; --soft:#f5f5f5; --link:#0b5cad; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 Helvetica, Arial, sans-serif; }
-  a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
-  header { background:#111; color:#fff; padding:14px 24px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
-  header b { font-size:18px; letter-spacing:.5px; }
-  header span { color:#aaa; font-size:13px; }
-  header a { color:#fff; margin-left:auto; font-size:13px; }
-  main { max-width:1100px; margin:0 auto; padding:24px; }
-  h1 { font:normal 28px Georgia, serif; margin:8px 0 4px; }
-  .sub { color:var(--mid); margin:0 0 20px; max-width:720px; }
-  .bar { display:flex; gap:12px; flex-wrap:wrap; align-items:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:12px 0; margin-bottom:20px; }
-  .bar input { flex:1; min-width:200px; padding:8px 10px; border:1px solid var(--line); font:inherit; }
-  .chips button { border:1px solid var(--line); background:#fff; padding:6px 12px; margin:2px; font:inherit; cursor:pointer; }
-  .chips button.on { background:#111; color:#fff; border-color:#111; }
-  .count { color:var(--mid); font-size:13px; }
-  h2 { font:bold 13px Helvetica, Arial, sans-serif; text-transform:uppercase; letter-spacing:1px; color:var(--mid); border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 6px; }
-  .ach-note { color:var(--mid); font-size:14px; margin:0 0 14px; max-width:780px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:18px; }
-  .item { border:1px solid var(--line); background:#fff; display:flex; flex-direction:column; }
-  .thumb { aspect-ratio:3/4; background:var(--soft); display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:zoom-in; border-bottom:1px solid var(--line); }
-  .thumb img { width:100%; height:100%; object-fit:cover; object-position:top; filter:grayscale(1); transition:filter .2s; }
-  .item:hover .thumb img { filter:none; }
-  .pending { color:#999; font-size:13px; text-align:center; padding:12px; cursor:default; }
-  .meta { padding:10px 12px 12px; font-size:13px; }
-  .meta .paper { font-weight:bold; font-size:14px; }
-  .meta .title { margin:4px 0; font-family:Georgia, serif; font-size:15px; line-height:1.35; }
-  .meta .small { color:var(--mid); }
-  .tag { display:inline-block; font-size:11px; border:1px solid var(--line); padding:1px 6px; margin-top:6px; color:var(--mid); }
-  #lb { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; flex-direction:column; align-items:center; justify-content:center; padding:20px; z-index:9; }
-  #lb.on { display:flex; }
-  #lb img { max-width:96vw; max-height:84vh; background:#fff; }
-  #lb p { color:#ddd; margin:10px 0 0; text-align:center; font-size:14px; }
-  #lb button { position:absolute; top:14px; right:20px; background:none; border:0; color:#fff; font-size:30px; cursor:pointer; }
-  footer { border-top:1px solid var(--line); margin-top:48px; padding:18px 24px; color:var(--mid); font-size:12px; text-align:center; }
-</style>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="archive/desk.css">
 </head>
 <body>
-<header>
-  <b>PRESS ARCHIVE</b>
-  <span>Akshat Sarkar · Jamshedpur, India</span>
-  <a href="index.html">&larr; Back to portfolio</a>
-</header>
-
-<main>
+<header class="mast">
+  <div class="mast__top"><a href="index.html">Back to portfolio</a><a href="#list">Skip to the list</a></div>
   <h1>Press Archive</h1>
-  <p class="sub">Scans of the physical newspapers that have covered my work, kept here because print does not last. Each entry shows the paper, date, page and headline. Hover a scan to see it in colour, click to enlarge.</p>
-
+  <div class="mast__line"><span>Akshat Sarkar, Jamshedpur</span><span>64 clippings, pages and documents</span><span>Dec 2024 to Dec 2026</span></div>
+  <p class="mast__sub">The newspapers and websites that have covered my work, kept here because print does not last. Throw the clippings around, sort them, or click one to read it.</p>
+</header>
+<main>
   <div class="bar">
-    <input id="q" type="search" placeholder="Search by paper, headline or year">
-    <div class="chips" id="chips"></div>
-    <span class="count" id="count"></span>
+    <div class="sort js-only" role="group" aria-label="Arrange the clippings"><button type="button" data-sort="pile">Pile</button><button type="button" data-sort="date">By date</button><button type="button" data-sort="story">By story</button><button type="button" data-sort="paper">By newspaper</button></div>
+    <input class="js-only one" id="q" type="search" placeholder="Search by paper, headline or year" aria-label="Search the archive">
+    <output class="js-only one" id="count"></output>
+    <button type="button" class="js-only" id="glass">Magnifying glass</button><button type="button" class="js-only" id="again">Print it again</button>
   </div>
-
-  <div id="out"></div>
+  <div class="desk js-only one" id="desk"><div class="mach" aria-hidden="true"><i></i><i></i><i></i></div><p class="none" hidden>Nothing matches that search.</p></div>
+  <section class="list" id="list"><h2>The full list</h2>
+  <!-- Plain copy for search engines and for browsers without JavaScript. The script below replaces it from ENTRIES. -->
+  <div id="out">
+<section><div><h3>Sutradhar · 3rd place, Perfios Agentic AI in BFSI Hackathon, IIT Bombay Techfest 2026</h3><p>Solo entry with &#x27;Sutradhar&#x27;, an AI system that verifies an AI agent&#x27;s identity, its authority to pay, and the customer&#x27;s normal spending pattern before a transaction goes through. Only school student among the 10 finalists (5 IIT teams, 4 other engineering colleges) from 20,000+ first-round participants. ₹30,000 prize and an internship offer from Perfios.</p></div><ul><li><strong>School boy takes on IIT teams, wins AI hackathon prize</strong><span>The Avenue Mail, 22 Dec 2026</span> <a href="archive/english-perfios-2026-12-22.jpg">See the scan</a></li><li><strong>Jamshedpur&#x27;s Akshat shines at IIT Bombay Techfest 2026</strong><em lang="hi">आइआइटी बॉम्बे टेकफेस्ट 2026 में जमशेदपुर के अक्षत का जलवा</em><br><span>Paper to confirm, 22 Dec 2026</span> <a href="archive/hindi-perfios-2026-12-22.jpg">See the scan</a></li><li><strong>Jamshedpur student wins third prize in national AI contest at IIT Bombay Techfest 2026</strong><span>The Times of India (online), 22 Dec 2026</span> <a href="https://timesofindia.indiatimes.com/city/ranchi/jamshedpur-student-wins-third-prize-in-national-ai-contest-at-iit-bombay-techfest-2026/articleshow/136932262.cms">Read it online</a> </li><li><strong>Jamshedpur student shines at IIT Bombay Techfest, beats engineering colleges to take 3rd place</strong><em lang="hi">IIT बॉम्बे के टेकफेस्ट में जमशेदपुर के छात्र का जलवा, इंजीनियरिंग कॉलेजों को पछाड़ हासिल किया तीसरा स्थान</em><br><span>Prabhat Khabar (online), 21 Dec 2026</span> <a href="https://www.prabhatkhabar.com/state/jharkhand/jamshedpur/schoolboy-axat-sarkar-secures-3rd-place-at-iit-bombay-techfest-hackathon">Read it online</a> </li><li><strong>Jamshedpur’s Akshat Sarkar Outperforms Engineering Teams at IIT Bombay Fintech Hackathon</strong><span>Jharkhand Headlines (online), 21 Dec 2026</span> <a href="https://jharkhandheadlines.com/jamshedpur-akshat-sarkar-iit-bombay-techfest-2026-fintech-hackathon/">Read it online</a> <a href="archive/web/jharkhandheadlines-web-perfios-2026-12-21.jpg">See the scan</a></li><li><strong>Gulmohur Class 9 student Akshat Sarkar flies the flag at IIT Bombay Techfest 2026</strong><em lang="hi">आईआईटी बॉम्बे टेकफेस्ट 2026 में गुलमोहर के नौवीं कक्षा के छात्र अक्षत सरकार ने लहराया परचम</em><br><span>Ranchi Express (online), 21 Dec 2026</span> <a href="https://www.ranchiexpress.com/jharkhand/jamshedpur/akshat-sarkar-a-class-9-student-from-gulmohar-shines-at-iit-bombay-techfest-2026">Read it online</a> <a href="archive/web/ranchiexpress-web-perfios-2026-12-21.jpg">See the scan</a></li><li><strong>IIT Bombay Techfest: Jamshedpur Class 9 student Akshat Sarkar takes third place in AI hackathon</strong><em lang="hi">IIT बॉम्बे टेकफेस्ट: जमशेदपुर के नौवीं के छात्र अक्षत सरकार AI हैकाथॉन में तीसरे स्थान पर</em><br><span>Anjaan Khabar (online), 21 Dec 2026</span> <a href="https://anjaankhabar.com/jharkhand/jamshedpur/akshat-sarkar-iit-bombay-techfest-ai-hackathon-jamshedpur">Read it online</a> <a href="archive/web/anjaankhabar-web-perfios-2026-12-21.jpg">See the scan</a></li><li><strong>Certificate of Excellence: 3rd position, Agentic AI in BFSI, with Sutradhar (original document)</strong><span>Perfios · Techfest, IIT Bombay, Date to confirm</span> <a href="archive/perfios-certificate-techfest-2026.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Mercury · National Design Championship 2026</h3><p>AI sign language interpreter. 1st Place, Senior Coding, North &amp; East region.</p></div><ul><li><strong>Jamshedpur student wins regional coding award with AI-powered sign language interpreter</strong><span>The Times of India (online), 11 Nov 2026</span> <a href="https://timesofindia.indiatimes.com/city/ranchi/jamshedpur-student-wins-regional-coding-award-with-ai-powered-sign-language-interpreter/articleshow/135737093.cms">Read it online</a> <a href="archive/web/toi-web-mercury-2026-11-11.jpg">See the scan</a></li><li><strong>Gulmohur student Akshat wins National Design C&#x27;ship</strong><span>Paper to confirm, 11 Nov 2026</span> <a href="archive/english-ndc-2026-11-11.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat Sarkar raises the flag at National Design Championship, tops North-East region</strong><span>Prabhat Khabar (online), 10 Nov 2026</span> <a href="https://www.prabhatkhabar.com/state/jharkhand/jamshedpur/jamshedpur-student-akshat-sarkar-wins-national-coding-championship-with-ai-project">Read it online</a> <a href="archive/web/prabhat-khabar-web-mercury-2026-11-10.jpg">See the scan</a></li><li><strong>Jamshedpur student wins regional national design championship (Mercury, AI sign language interpreter)</strong><span>Sharp Bharat (online), 10 Nov 2026</span> <a href="https://sharpbharat.com/jamshedpur-student-wins-regional-national-design-championship/">Read it online</a> <a href="archive/web/sharpbharat-web-mercury-2026-11-10.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s Akshat Sarkar wins first place at National Design Championship</strong><em lang="hi">नेशनल डिजाइन चैंपियनशिप में गुलमोहर हाई स्कूल के अक्षत सरकार ने हासिल किया प्रथम स्थान</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-ndc-bibha.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat wins first place at National Design Championship</strong><em lang="hi">गुलमोहर के अक्षत ने नेशनल डिजाइन चैंपियनशिप में जीता पहला स्थान</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-ndc-short.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat Sarkar wins first place at National Design Championship</strong><em lang="hi">गुलमोहर के अक्षत सरकार ने नेशनल डिजाइन चैंपियनशिप में प्रथम स्थान हासिल किया</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-ndc-third.jpg">See the scan</a></li></ul></section>
+<section><div><h3>TS-GLDC · Emergent Ventures grant</h3><p>Electricity-free LPG leak-detection tape. Grant of US$9,500 from Emergent Ventures, Mercatus Center, George Mason University.</p></div><ul><li><strong>Idea to stop LPG gas leaks for Rs 50: Jamshedpur Class 9 student Akshat gets grant from America</strong><span>News18 Hindi (online), 14 Oct 2026</span> <a href="https://hindi.news18.com/news/career/education-jamshedpur-student-akshat-sarkar-gets-us-grant-for-lpg-safety-tape-education-news-local18-ws-kl-10907814.html">Read it online</a> <a href="archive/web/news18-web-grant-2026-10-14.jpg">See the scan</a></li><li><strong>Class 9 student wins $9,500 intl grant to develop gas leak detection tape</strong><span>The Times of India (online), 13 Oct 2026</span> <a href="https://timesofindia.indiatimes.com/city/ranchi/class-9-student-wins-9500-intl-grant-to-develop-gas-leak-detection-tape/articleshow/134918647.cms">Read it online</a> <a href="archive/web/toi-web-grant-2026-10-13.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s Akshat gets $9,500 international grant</strong><em lang="hi">गुलमोहर हाई स्कूल के छात्र अक्षत को 9500 डॉलर का अंतरराष्ट्रीय ग्रांट</em><br><span>Dainik Bhaskar, 13 Oct 2026</span> <a href="archive/dainik-bhaskar-2026-10-13-grant.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s Akshat Sarkar receives $9,500 international grant</strong><em lang="hi">गुलमोहर हाई स्कूल के छात्र अक्षत सरकार 9,500 डॉलर का मिला अंतरराष्ट्रीय ग्रांट</em><br><span>Paper to confirm, 12 Oct 2026</span> <a href="archive/hindi-2026-10-12-grant.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat secures $9,500 global grant for LPG safety innovation</strong><span>The Avenue Mail, 12 Oct 2026</span> <a href="archive/mail-2026-10-12-grant.jpg">See the scan</a></li><li><strong>Jamshedpur Class 9 student&#x27;s feat: idea for a Rs 50 safety tape wins $9,500 international grant</strong><span>Prabhat Khabar (online), 12 Oct 2026</span> <a href="https://www.prabhatkhabar.com/state/jharkhand/jamshedpur/indian-student-invents-cheap-gas-leak-detector-wins-9500-grant">Read it online</a> <a href="archive/web/prabhat-khabar-web-grant-2026-10-12.jpg">See the scan</a></li><li><strong>Jamshedpur News: Young innovator Akshat Sarkar gets $9,500 international grant</strong><span>Hindustan (online), 12 Oct 2026</span> <a href="https://www.livehindustan.com/jharkhand/jamshedpur/story-telco-student-wins-9-500-grant-for-low-cost-lpg-leak-detection-tape-201791802819227.html">Read it online</a> <a href="archive/web/livehindustan-web-grant-2026-10-12.jpg">See the scan</a></li><li><strong>Jharkhand: Student Akshat gets international grant for developing LPG safety tape</strong><span>Amar Ujala (online), 12 Oct 2026</span> <a href="https://www.amarujala.com/jharkhand/ranchi/jamshedpur-class-9-student-akshat-sarkar-gets-9500-dollar-us-grant-for-50-rupee-lpg-safety-tape-innovation-2026-10-12">Read it online</a> <a href="archive/web/amarujala-web-grant-2026-10-12.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s young innovator Akshat Sarkar receives $9,500 international grant</strong><span>Ranchi Express (online), 12 Oct 2026</span> <a href="https://ranchiexpress.com/breaking/akshat-sarkar-a-young-innovator-from-gulmohar-high-school-receives-an-international-grant-of-9500">Read it online</a> <a href="archive/web/ranchiexpress-web-grant-2026-10-12.jpg">See the scan</a></li><li><strong>Exclusive: An alarm will sound the moment a gas leak starts in the kitchen</strong><em lang="hi">रसोई में गैस लीक होते ही बजेगा अलार्म</em><br><span>Prabhat Khabar, Date to confirm</span> <a href="archive/prabhat-khabar-exclusive-gas-alarm.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Samsung Solve for Tomorrow India · Top 40 (Sept 2026)</h3><p>Kinexa, an Indian Sign Language animation tool for deaf and hard-of-hearing athletes and their coaches. Selected from 3.4 lakh+ applications for the Top 40, with a 10-day Innovation Bootcamp and Top 40 Pitch Event in Gurugram.</p></div><ul><li><strong>Student Akshat makes it to the Samsung Solve for Tomorrow Top 40</strong><em lang="hi">छात्र अक्षत ने सैमसंग सॉल्व फॉर टुमारो के टॉप 40 में बनायी जगह</em><br><span>Prabhat Khabar, 15 Sep 2026, page 4</span> <a href="archive/prabhat-khabar-2026-09-15-p4-samsung.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat, youngest among top 40 innovators (headline as printed)</strong><span>Paper to confirm, 14 Sep 2026</span> <a href="archive/samsung-solve-for-tomorrow-top40.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Features and profiles</h3><p>Profiles that cover more than one achievement.</p></div><ul><li><strong>Children&#x27;s Day special: small age, big achievements</strong><em lang="hi">छोटी उम्र, बड़े कारनामे : शहर के बच्चों ने अपनी प्रतिभा से देश में बनायी पहचान</em><br><span>Prabhat Khabar, 14 Nov 2026, page 2</span> <a href="archive/prabhat-khabar-2026-11-14-p2.jpg">See the scan</a></li></ul></section>
+<section><div><h3>TS-GLDC · INSPIRE MANAK Award</h3><p>Selected under the INSPIRE MANAK Scheme 2025, Department of Science and Technology, Government of India.</p></div><ul><li><strong>Gulmohur High School&#x27;s Akshat Sarkar receives INSPIRE MANAK Award</strong><em lang="hi">गुलमोहर हाई स्कूल के छात्र अक्षत सरकार को मिला इंस्पायर मानक अवार्ड</em><br><span>Paper to confirm, 16 Mar 2026</span> <a href="archive/hindi-2026-03-16-manak.jpg">See the scan</a></li><li><strong>Gulmohur student&#x27;s LPG safety idea earns INSPIRE MANAK Award</strong><span>The Avenue Mail, 15 Mar 2026</span> <a href="archive/mail-2026-03-15-manak.jpg">See the scan</a></li><li><strong>Jamshedpur student&#x27;s LPG safety idea earns INSPIRE MANAK Award</strong><span>The Avenue Mail (online), 15 Mar 2026</span> <a href="https://avenuemail.in/jamshedpur-students-lpg-safety-idea-earns-inspire-manak-award/">Read it online</a> <a href="archive/web/avenue-mail-web-manak-2026-03-15.jpg">See the scan</a></li><li><strong>Jamshedpur Student Akshat Sarkar Receives National Award for Gas Leak Detection Tape Innovation</strong><span>Paper to confirm, Date to confirm</span> <a href="archive/english-manak-national-award.jpg">See the scan</a></li><li><strong>Akshat&#x27;s magic tape will protect from gas leaks, receives national honour</strong><em lang="hi">गैस रिसाव से बचाएगी अक्षत की जादुई टेप, मिला राष्ट्रीय सम्मान</em><br><span>Dainik Jagran, Date to confirm</span> <a href="archive/dainik-jagran-manak.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s Akshat gets INSPIRE MANAK Award, builds cheap gas leak detector</strong><em lang="hi">गुलमोहर हाई स्कूल के अक्षत को इंस्पायर मानक अवॉर्ड, बनाया सस्ता गैस लीक डिटेक्टर</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-manak-cheap-detector.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat Sarkar receives &#x27;INSPIRE MANAK Puraskar&#x27;</strong><em lang="hi">गुलमोहर के अक्षत सरकार को &#x27;इंस्पायर मानक पुरस्कार&#x27;</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-manak-puraskar.jpg">See the scan</a></li><li><strong>Gulmohur school&#x27;s Akshat Sarkar gets national honour for gas leakage detection tape</strong><em lang="hi">गुलमोहर स्कूल के अक्षत सरकार का नवाचार, गैस लीकेज पहचान टेप के लिए मिला राष्ट्रीय सम्मान</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-manak-bibha.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Rhapsody 4.0 · IISc Bengaluru</h3><p>5th rank in the Coding Challenge, Open Category, as the only school-level participant.</p></div><ul><li><strong>With 5th rank, Class 9 Jharkhand student beats IIT, NIT contenders at IISc coding competition</strong><span>Moneycontrol (online), 31 Mar 2026</span> <a href="https://www.moneycontrol.com/education/with-5th-rank-class-9-jharkhand-student-outshines-iit-nit-contenders-at-iisc-coding-competition-article-13875337.html">Read it online</a> <a href="archive/web/moneycontrol-web-rhapsody-2026-03-31.jpg">See the scan</a></li><li><strong>Gulmohur student stuns with 5th rank among IIT, NIT participants</strong><span>The Avenue Mail, 30 Mar 2026</span> <a href="archive/mail-2026-03-30-rhapsody.jpg">See the scan</a></li><li><strong>Gulmohur School Jamshedpur student stuns with 5th rank among IIT, NIT participants at IISc Coding Event</strong><span>The Avenue Mail (online), 30 Mar 2026</span> <a href="https://avenuemail.in/gulmohur-school-jamshedpur-student-stuns-with-5th-rank-among-iit-nit-participants-at-iisc-coding-event/">Read it online</a> <a href="archive/web/avenue-mail-web-rhapsody-2026-03-30.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Amazon AWS InnovateX · First Prize, Junior (Dec 2025)</h3><p>First position in the Junior category, Amazon InnovateX, with an AI model that detects fraudulent returns in e-commerce. Papers report 60,000+ entries from Class 6 to 12.</p></div><ul><li><strong>Gulmohur student&#x27;s AI model honoured in America</strong><em lang="hi">गुलमोहर के स्टूडेंट के एआई मॉडल को अमेरिका में सम्मान</em><br><span>Dainik Bhaskar, 8 Jan 2026</span> <a href="archive/dainik-bhaskar-2026-01-08-innovatex.jpg">See the scan</a></li><li><strong>Telco&#x27;s Akshat builds AI model to stop e-commerce fraud, wins first prize</strong><span>Hindustan (online), 7 Jan 2026</span> <a href="https://www.livehindustan.com/jharkhand/jamshedpur/story-eighth-grader-akshat-sarkar-wins-global-award-at-amazon-aws-innovate-x-for-ai-based-e-commerce-fraud-detection-model-201767782722007.html">Read it online</a> <a href="archive/web/livehindustan-web-innovatex-2026-01-07.jpg">See the scan</a></li><li><strong>Jamshedpur Student Wins First Prize at America&#x27;s Largest AI Fest, Amazon AWS Innovate X</strong><span>The Avenue Mail (online), 7 Jan 2026</span> <a href="https://avenuemail.in/jamshedpur-student-wins-first-prize-at-americas-largest-ai-fest-amazon-aws-innovate-x/">Read it online</a> <a href="archive/web/avenue-mail-web-innovatex-2026-01-07.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s Akshat wins first prize at America&#x27;s largest AI fest</strong><em lang="hi">गुलमोहर हाई स्कूल के छात्र अक्षत ने अमेरिका के सबसे बड़े एआई फेस्ट में जीता प्रथम पुरस्कार</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-innovatex-bibha.jpg">See the scan</a></li><li><strong>Jamshedpur student wins first prize at America&#x27;s largest AI fest, Amazon AWS Innovate X</strong><span>The Avenue Mail (social post), Date to confirm</span> <a href="archive/avenue-mail-innovatex-post.jpg">See the scan</a></li></ul></section>
+<section><div><h3>SparkX · IIT Bombay, National 2nd (Dec 2025)</h3><p>Second position in SparkX, a pre-summit AI innovation challenge under MeitY&#x27;s National AI Mission, with 10,000+ participants. Direct entry to the IdeaBaz finals.</p></div><ul><li><strong>Gulmohur student secures natl 2nd spot in AI innovation contest</strong><span>The Avenue Mail, 23 Dec 2025</span> <a href="archive/mail-2025-12-23-sparkx.jpg">See the scan</a></li><li><strong>News flash: Akshat gets second place nationally in AI competition</strong><em lang="hi">एआई प्रतियोगिता में अक्षत को राष्ट्रीय स्तर पर दूसरा स्थान</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-sparkx-news-flash.jpg">See the scan</a></li><li><strong>Gulmohur High School Class 8 student takes national 2nd place in Government of India&#x27;s flagship AI competition</strong><em lang="hi">गुलमोहर हाई स्कूल के कक्षा 8 के छात्र ने भारत सरकार की प्रमुख एआई प्रतियोगिता में राष्ट्रीय स्तर पर द्वितीय स्थान प्राप्त किया</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-sparkx-bibha.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Industry-Academia Conclave 2025 · NIT Jamshedpur (Dec 2025)</h3><p>Team of four from Class 8, 5th position among 101 shortlisted teams from 600+ schools, with a smart grid and microgrid model. Akshat was team leader.</p></div><ul><li><strong>Gulmohur students create history at national level at NIT</strong><em lang="hi">गुलमोहर के छात्रों ने एनआईटी में राष्ट्रीय स्तर पर रचा इतिहास</em><br><span>Dainik Bhaskar, 14 Dec 2025</span> <a href="archive/dainik-bhaskar-2025-12-14-nit.jpg">See the scan</a></li><li><strong>Young Gulmohur innovators shine on national stage: Smart grid project wins acclaim at Industry-Academia Conclave 2025</strong><span>The Avenue Mail, 13 Dec 2025</span> <a href="archive/english-nit-conclave-2025-12-13.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s young innovators excel at NIT Jamshedpur</strong><span>The Avenue Mail (online), 13 Dec 2025</span> <a href="https://avenuemail.in/gulmohur-high-schools-young-innovators-excel-at-nit-jamshedpur/">Read it online</a> <a href="archive/web/avenue-mail-web-nit-2025-12-13.jpg">See the scan</a></li><li><strong>Gulmohur High School students create history at national level at NIT</strong><em lang="hi">गुलमोहर हाई स्कूल के छात्रों ने एनआईटी में राष्ट्रीय स्तर पर रचा इतिहास</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-nit-conclave-photo.jpg">See the scan</a></li></ul></section>
+<section><div><h3>ICT 360 · India&#x27;s Biggest Design Championship (Oct 2025)</h3><p>Second place, Middle Coding Category, with an AR/VR-based waste identification and sorting project.</p></div><ul><li><strong>Gulmohur&#x27;s Akshat wins international design championship</strong><em lang="hi">गुलमोहर के अक्षत ने अंतर्राष्ट्रीय डिजाइन चैंपियनशिप जीती</em><br><span>Dainik Bhaskar, 16 Oct 2025</span> <a href="archive/dainik-bhaskar-2025-10-16-ict360.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s young coder triumphs at India&#x27;s Biggest Design C&#x27;ship</strong><span>The Avenue Mail, 15 Oct 2025</span> <a href="archive/mail-2025-10-15-ict360.jpg">See the scan</a></li><li><strong>Gulmohur High School&#x27;s Akshat raises the flag at international design championship</strong><em lang="hi">गुलमोहर हाई स्कूल के अक्षत ने लहराया अंतर्राष्ट्रीय डिजाइन चैम्पियनशिप में परचम</em><br><span>Paper to confirm, 15 Oct 2025</span> <a href="archive/hindi-2025-10-15-ict360.jpg">See the scan</a></li><li><strong>Gulmohur School Jamshedpur&#x27;s young coder triumphs at India&#x27;s Biggest Design Championship</strong><span>The Avenue Mail (online), 15 Oct 2025</span> <a href="https://avenuemail.in/gulmohur-school-jamshedpurs-young-coder-triumphs-at-indias-biggest-design-championship/">Read it online</a> <a href="archive/web/avenue-mail-web-ict360-2025-10-15.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat wins at international design competition (low-resolution scan)</strong><em lang="hi">गुलमोहर के अक्षत ने अंतर्राष्ट्रीय डिजाइन प्रतियोगिता में मारी बाजी</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-ict360-lowres.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Blix-a-thon · Techfest, IIT Bombay (Dec 2024)</h3><p>Runner-up, Best Innovation Category Award, Junior Category, among 1,300 participants, with a Robobot for a robofootball match.</p></div><ul><li><strong>Gulmohur&#x27;s flag flies high at IIT Bombay Techfest</strong><em lang="hi">आईआईटी बॉम्बे टेकफेस्ट में गुलमोहर का परचम लहराया</em><br><span>Dainik Bhaskar, 21 Dec 2024</span> <a href="archive/dainik-bhaskar-2024-12-21-techfest.jpg">See the scan</a></li><li><strong>Gulmohur School student&#x27;s innovative Robobot wins accolades at IIT Bombay</strong><span>The Avenue Mail, 20 Dec 2024</span> <a href="archive/mail-2024-12-20-techfest.jpg">See the scan</a></li><li><strong>Jamshedpur student&#x27;s innovative Robobot design wins accolades at IIT Bombay Techfest</strong><span>The Avenue Mail (online), 20 Dec 2024</span> <a href="https://avenuemail.in/jamshedpur-students-innovative-robobot-design-wins-accolades-at-iit-bombay-techfest/">Read it online</a> <a href="archive/web/avenue-mail-web-techfest-2024-12-20.jpg">See the scan</a></li><li><strong>Gulmohur&#x27;s Akshat flies the flag at IIT Bombay Techfest 2024</strong><em lang="hi">गुलमोहर के अक्षत ने आईआईटी बॉम्बे टेकफेस्ट 2024 में लहराया परचम</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-techfest-2024-photo.jpg">See the scan</a></li><li><strong>Jamshedpur&#x27;s Akshat becomes runner-up at Techfest</strong><em lang="hi">टेक फेस्ट में जमशेदपुर का अक्षत बना उप विजेता</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-techfest-upavijeta.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Gulmohur AI Smart Bell System</h3><p>Built with the school&#x27;s AI and Robotics team.</p></div><ul><li><strong>Gulmohur High School, Jamshedpur launches AI-powered smart bell system</strong><em lang="hi">गुलमोहर हाई स्कूल, जमशेदपुर ने शुरू किया एआई-संचालित स्मार्ट बेल सिस्टम</em><br><span>Paper to confirm, Date to confirm</span> <a href="archive/hindi-smart-bell.jpg">See the scan</a></li></ul></section>
+<section><div><h3>Primary documents</h3><p>Original letters and certificates behind the coverage.</p></div><ul><li><strong>Grant confirmation letter, EV #92556 (original document)</strong><span>Mercatus Center, George Mason University, 5 Oct 2026</span> <a href="archive/mercatus-grant-letter-2026-10-05.jpg">See the scan</a></li><li><strong>Blix-a-thon certificate: Runner-up, Best Innovation Category Award, Junior Category (original document)</strong><span>Blix Education · Techfest IIT Bombay, 19 Dec 2024</span> <a href="archive/blixathon-certificate-2024-12-19.jpg">See the scan</a></li></ul></section>
+  </div></section>
 </main>
-
-<div id="lb"><button aria-label="Close">&times;</button><img alt=""><p></p></div>
-
-<footer>
-  Clippings are reproduced as a personal record of coverage. All rights remain with the original publishers.
-  Where an online version exists, it is linked on the entry.
-</footer>
-
+<div class="lens" aria-hidden="true"><i></i></div><div class="lens__cap" aria-hidden="true"></div>
+<dialog class="read" id="read" aria-label="Clipping"><div class="read__pic"></div><div class="read__txt"><div class="read__nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div><div class="read__body"></div></div></dialog>
+<footer>Clippings are reproduced as a personal record of coverage. All rights remain with the original publishers. Where an online version exists, it is linked on the entry.</footer>
 <script>
 /* ---------- HOW TO ADD AN ENTRY ----------
    1. Put the scan in /archive/ (e.g. archive/prabhat-khabar-2026-11-14.jpg)
@@ -792,65 +767,7 @@ const ENTRIES = [
   "img": "archive/web/sharpbharat-web-mercury-2026-11-10.jpg"
  }
 ];
-
-/* ---------- rendering ---------- */
-const $ = s => document.querySelector(s);
-let active = "all";
-
-function fmtDate(d){
-  if(!d) return "Date to confirm";
-  const p = d.split("-"); const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  if (p.length === 3) return +p[2] + " " + M[+p[1]-1] + " " + p[0];
-  if (p.length === 2) return M[+p[1]-1] + " " + p[0];
-  return d;
-}
-function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-
-function chips(){
-  const el = $("#chips");
-  const all = [{id:"all", name:"All"}].concat(ACHIEVEMENTS);
-  el.innerHTML = all.map(a => '<button data-id="'+a.id+'" class="'+(a.id===active?'on':'')+'">'+esc(a.name.split(" · ")[0])+'</button>').join("");
-  el.onclick = e => { const b = e.target.closest("button"); if(!b) return; active = b.dataset.id; chips(); render(); };
-}
-
-function card(e){
-  const thumb = e.img
-    ? '<div class="thumb" data-img="'+esc(e.img)+'" data-cap="'+esc(e.paper+" · "+fmtDate(e.date)+" · "+e.title)+'"><img loading="lazy" src="'+esc(e.img)+'" alt="'+esc(e.paper+": "+e.title)+'"></div>'
-    : '<div class="thumb"><div class="pending">Scan pending</div></div>';
-  return '<div class="item">'+thumb+'<div class="meta">'
-    + '<div class="paper">'+esc(e.paper)+'</div>'
-    + '<div class="title">'+esc(e.title)+'</div>'+(e.orig?'<div class="small" lang="hi">'+esc(e.orig)+'</div>':'')
-    + '<div class="small">'+fmtDate(e.date)+(e.page?' · Page '+esc(e.page):'')+'</div>'
-    + (e.url ? '<div class="small"><a href="'+esc(e.url)+'" target="_blank" rel="noopener">Online version &rarr;</a></div>' : '')
-    + '</div></div>';
-}
-
-function render(){
-  const q = $("#q").value.trim().toLowerCase();
-  let shown = 0, html = "";
-  ACHIEVEMENTS.forEach(a => {
-    if (active !== "all" && active !== a.id) return;
-    const list = ENTRIES.filter(e => e.ach === a.id && (!q || (e.paper+" "+e.title+" "+e.date).toLowerCase().includes(q)))
-                        .sort((x,y) => (y.date||'0').localeCompare(x.date||'0'));
-    if (!list.length) return;
-    shown += list.length;
-    html += '<h2>'+esc(a.name)+'</h2><p class="ach-note">'+esc(a.note)+'</p><div class="grid">'+list.map(card).join("")+'</div>';
-  });
-  $("#out").innerHTML = html || '<p class="sub">Nothing matches that search.</p>';
-  $("#count").textContent = shown + (shown===1 ? " item" : " items");
-}
-
-/* lightbox */
-const lb = $("#lb");
-document.addEventListener("click", e => {
-  const t = e.target.closest(".thumb[data-img]");
-  if (t) { lb.querySelector("img").src = t.dataset.img; lb.querySelector("p").textContent = t.dataset.cap; lb.classList.add("on"); return; }
-  if (e.target.closest("#lb")) lb.classList.remove("on");
-});
-document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
-
-$("#q").addEventListener("input", render);
-chips(); render();
 </script>
+<script src="archive/desk.js"></script>
 </body>
 </html>
