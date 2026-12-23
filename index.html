@@ -2491,76 +2491,6 @@ ul.globe-stops {
   padding: 60px var(--gutter) 140px;
 }
 
-.traj__line {
-  position: relative;
-  margin-top: 70px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px;
-}
-
-.traj__track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 15px;
-  height: 30px;
-  pointer-events: none;
-}
-
-.traj__track canvas {
-  width: 100%;
-  height: 100%;
-}
-
-.traj__stop {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 70px;
-}
-
-.traj__stop::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 18px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--ink);
-}
-
-.traj__stop.is-in::before {
-  background: var(--ink);
-  box-shadow:
-    3px 2px 0 var(--magenta),
-    -2px -2px 0 var(--cyan);
-}
-
-.traj__stop b {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.traj__stop p {
-  font-size: 17px;
-  max-width: 26ch;
-}
-
-@media (max-width: 900px) {
-  .traj__line {
-    grid-template-columns: 1fr;
-  }
-
-  .traj__track {
-    display: none;
-  }
-}
-
 .ieom {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
@@ -3329,7 +3259,7 @@ ul.globe-stops {
 }
 </script>
 <link rel="stylesheet" href="projects/stack.css?v=2">
-<link rel="stylesheet" href="play/play.css?v=2">
+<link rel="stylesheet" href="play/play.css?v=3">
 <script>document.documentElement.classList.add("pl-on")</script>
 </head>
 <body class="is-booting">
@@ -4236,14 +4166,27 @@ ul.globe-stops {
      10 TRAJECTORY
      ====================================================================== -->
 <section class="traj" id="path" data-screen-label="10 Trajectory">
-  <span class="kicker">10 — Development trajectory</span>
-  <h2 class="display display--sm" style="margin-top:22px">
-    <span class="reveal-line"><span>From robots on a pitch</span></span>
-    <span class="reveal-line"><span>to a startup pathway.</span></span>
-  </h2>
-  <div class="traj__line" id="trajLine">
-    <div class="traj__track"><canvas id="trajCanvas" aria-hidden="true"></canvas></div>
-  </div>
+ <div class="fly">
+  <canvas class="pl" aria-hidden="true"></canvas>
+  <div class="fly__head"><span class="kicker">10 — Development trajectory</span>
+  <h2 class="display display--sm">From a breadboard<br>to asteroids.</h2></div>
+  <ol class="fly__stops">
+    <li><a href="archive.html" tabindex="-1"><img src="play/clips/lab-2023.webp" width="420" height="278" loading="lazy" alt="Akshat Sarkar at the opening of his school’s robotics lab in 2023"></a><div><span class="fly__when">2023</span><h3>The school lab opens</h3><p>A diagram shows three wires going into one hole. He was sure it was wrong. It wasn’t.</p></div></li>
+    <li><a href="archive.html" tabindex="-1"><img src="play/clips/hindi-techfest-2024-photo.webp" width="272" height="380" loading="lazy" alt="Newspaper clipping about the Techfest 2024 win"></a><div><span class="fly__when">December 2024</span><h3>First win</h3><p>Blix Bot is runner-up for Best Innovation at Blixathon, IIT Bombay Techfest.</p></div></li>
+    <li><a href="archive.html" tabindex="-1"><img src="play/clips/english-nit-conclave-2025-12-13.webp" width="300" height="222" loading="lazy" alt="Newspaper clipping about the NIT Jamshedpur conclave"></a><div><span class="fly__when">October to December 2025</span><h3>Three in three months</h3><p>National runner-up at the International Design Championship, then top 5 at NIT Jamshedpur with GridSphere, then national runner-up at SparkX. GridSphere is later incubated at NIT Jamshedpur, in 2026.</p></div></li>
+    <li><a href="archive.html" tabindex="-1"><img src="play/clips/hindi-innovatex-bibha.webp" width="300" height="174" loading="lazy" alt="Newspaper clipping about Amazon AWS Innovate X"></a><div><span class="fly__when">January to March 2026</span><h3>It gets steeper</h3><p>First at Amazon AWS Innovate X, a national INSPIRE MANAK award for TS-GLDC, and 5th at IISc Bengaluru as the only school student in the ranking.</p></div></li>
+    <li><div><span class="fly__when">May to June 2026</span><h3>Research at IIT Kharagpur</h3><p>Invited to the Centre of Excellence in Advanced Manufacturing Technology to teach a camera to inspect circuit boards.</p></div></li>
+    <li><a href="archive.html" tabindex="-1"><img src="play/clips/toi-grant-2026-10.webp" width="300" height="179" loading="lazy" alt="Times of India clipping about the grant"></a><div><span class="fly__when">October 2026</span><h3>The booster fires</h3><p>A US$9,500 Emergent Ventures grant to develop TS-GLDC, a tape that would show a gas leak by changing colour.</p></div></li>
+    <li><a href="archive.html" tabindex="-1"><img src="play/clips/english-perfios-2026-12-22.webp" width="300" height="106" loading="lazy" alt="Newspaper clipping about the Perfios hackathon"></a><div><span class="fly__when">November to December 2026</span><h3>Orbit</h3><p>Mercury, a sign language interpreter, comes first in Coding at the International Design Championship. A month later Sutradhar is third at the Perfios hackathon, IIT Bombay Techfest.</p></div></li>
+    <li><div><span class="fly__when">4 to 28 January 2027</span><h3>Next: asteroids</h3><p>He leads a team searching real telescope images for asteroids, in a NASA citizen science programme run by IASC. Practise here: tap the five asteroids.</p></div></li>
+  </ol>
+  <button type="button" class="fly__rock pl" aria-label="Asteroid 1"><svg viewBox="0 0 80 80" width="84" height="84"><path d="M24 12L44 8L64 18L74 40L60 66L36 72L14 58L8 34Z" fill="#A79A8C" stroke="#201E1D" stroke-width="3"/><path d="M44 10L62 18L72 40L58 66L40 70Q60 44 44 10Z" fill="#74685D"/><circle cx="30" cy="34" r="7" fill="#74685D"/><circle cx="36" cy="54" r="4.500" fill="#74685D"/></svg></button><button type="button" class="fly__rock pl" aria-label="Asteroid 2"><svg viewBox="0 0 80 80" width="58" height="58"><path d="M20 16L46 8L66 22L72 44L56 68L32 70L10 52L10 30Z" fill="#A79A8C" stroke="#201E1D" stroke-width="3"/><path d="M44 10L62 18L72 40L58 66L40 70Q60 44 44 10Z" fill="#74685D"/><circle cx="30" cy="34" r="7" fill="#74685D"/><circle cx="36" cy="54" r="4.500" fill="#74685D"/></svg></button><button type="button" class="fly__rock pl" aria-label="Asteroid 3"><svg viewBox="0 0 80 80" width="70" height="70"><path d="M28 8L52 10L70 26L72 48L54 70L28 68L8 50L12 24Z" fill="#A79A8C" stroke="#201E1D" stroke-width="3"/><path d="M44 10L62 18L72 40L58 66L40 70Q60 44 44 10Z" fill="#74685D"/><circle cx="30" cy="34" r="7" fill="#74685D"/><circle cx="36" cy="54" r="4.500" fill="#74685D"/></svg></button><button type="button" class="fly__rock pl" aria-label="Asteroid 4"><svg viewBox="0 0 80 80" width="52" height="52"><path d="M24 12L44 8L64 18L74 40L60 66L36 72L14 58L8 34Z" fill="#A79A8C" stroke="#201E1D" stroke-width="3"/><path d="M44 10L62 18L72 40L58 66L40 70Q60 44 44 10Z" fill="#74685D"/><circle cx="30" cy="34" r="7" fill="#74685D"/><circle cx="36" cy="54" r="4.500" fill="#74685D"/></svg></button><button type="button" class="fly__rock pl" aria-label="Asteroid 5"><svg viewBox="0 0 80 80" width="64" height="64"><path d="M20 16L46 8L66 22L72 44L56 68L32 70L10 52L10 30Z" fill="#A79A8C" stroke="#201E1D" stroke-width="3"/><path d="M44 10L62 18L72 40L58 66L40 70Q60 44 44 10Z" fill="#74685D"/><circle cx="30" cy="34" r="7" fill="#74685D"/><circle cx="36" cy="54" r="4.500" fill="#74685D"/></svg></button>
+  <button type="button" class="fly__q pl">?<span>What should come next?</span></button>
+  <button type="button" class="fly__grip pl" aria-label="Paper rocket. Drag it, or use the arrow keys."></button>
+  <p class="fly__hint pl" aria-hidden="true">Scroll, or drag the rocket</p>
+  <output class="fly__found pl"></output>
+  <div class="fly__map pl" aria-hidden="true"><svg class="fly__mini" viewBox="0 0 140 120"><path d="" fill="none" stroke="#201E1D" stroke-width="3" stroke-linecap="round"/><circle class="fly__dot" r="7" fill="#D6006C" stroke="#201E1D" stroke-width="2.500"/></svg><output class="fly__alt">Launchpad</output></div>
+ </div>
 </section>
 
 <section class="ieom" data-screen-label="10b IEOM">
@@ -4677,15 +4620,6 @@ const WINS = [
       { rank: "B rating (89/100)", what: "M8ven Trust Index", proj: "Independent trust scoring" },
     ],
   },
-];
-
-const TRAJECTORY = [
-  { y: "2024", d: "Robotics and engineering prototyping" },
-  { y: "2025", d: "Software, sustainability, AI-based risk detection and smart energy systems" },
-  { y: "2026", d: "Logistics optimization, assistive technology, edge AI and industrial computer vision" },
-  { y: "2026", d: "Agentic AI and payment security: Sutradhar, third at the Perfios hackathon, IIT Bombay Techfest" },
-  { y: "2026", d: "Translation of an engineering concept into a startup incubation pathway through GridSphere" },
-  { y: "2026", d: "Externally funded research: an Emergent Ventures grant to develop TS-GLDC toward deployment" },
 ];
 
 const IEOM = [
@@ -8021,55 +7955,6 @@ function rosette(canvas, seed, hot) {
   });
 }
 
-function initTrajectory() {
-  const line = $("#trajLine");
-  const stops = TRAJECTORY.map((s) => {
-    const n = el("div", { class: "traj__stop" }, [el("b", { text: s.y }), el("p", { text: s.d })]);
-    line.appendChild(n);
-    return n;
-  });
-  const cv = makeCanvas($("#trajCanvas"));
-  const sec = $("#path");
-  Loop.add(sec, (t) => {
-    const { ctx, w, h } = cv;
-    ctx.clearRect(0, 0, w, h);
-    const r = sec.getBoundingClientRect();
-    const p = clamp(invLerp(window.innerHeight * 0.85, window.innerHeight * 0.15, r.top + r.height * 0.4), 0, 1);
-    const y = 15;
-    ctx.strokeStyle = INK.n400;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-    for (let x = 0; x < w; x += 14) {
-      ctx.fillStyle = INK.n400;
-      ctx.fillRect(x, y - 5, 2, 10);
-    }
-    const tx = p * w;
-    ctx.strokeStyle = INK.ink;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(tx, y);
-    ctx.stroke();
-    ctx.globalCompositeOperation = "multiply";
-    [
-      [INK.cyan, -2, -1.5],
-      [INK.magenta, 2, 1.2],
-      [INK.yellow, -1, 2],
-    ].forEach(([c, ox, oy]) => {
-      ctx.fillStyle = c;
-      ctx.fillRect(tx - 22 + ox, y - 8 + oy, 30, 16);
-    });
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = INK.ink;
-    ctx.fillRect(tx + 8, y - 8, 10, 16);
-    const step = w / stops.length;
-    stops.forEach((s, i) => s.classList.toggle("is-in", tx >= i * step + 4));
-  });
-}
-
 function initIEOM() {
   const host = $("#ieomMap");
   IEOM.forEach(([name, what]) => host.appendChild(el("div", {}, [el("b", { text: name }), el("span", { text: what })])));
@@ -8226,7 +8111,6 @@ function boot() {
     ["globe", initGlobe],
     ["projects", initProjects],
     
-    ["trajectory", initTrajectory],
     ["ieom", initIEOM],
     ["footer", initFooter],
     ["counters", initCounters],
@@ -8257,6 +8141,6 @@ document.querySelectorAll("[data-film]").forEach((a) =>
 );
 </script>
 <script src="projects/stack.js?v=2" defer></script>
-<script src="play/play.js?v=2" defer></script>
+<script src="play/play.js?v=3" defer></script>
 </body>
 </html>

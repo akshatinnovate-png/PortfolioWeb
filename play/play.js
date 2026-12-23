@@ -125,6 +125,73 @@
     size(); put(); near(sec, (x) => { live = x; wake() }); addEventListener('resize', () => { size(); put() })
   })
 
+  // ---------- the trajectory: a paper rocket, flown by scrolling
+  run('path', (sec) => {
+    const st = $('.fly', sec), cv = $('canvas', st), ctx = cv.getContext('2d'), L = $$('.fly__stops li', sec), rocks = $$('.fly__rock', st), q = $('.fly__q', st), head = $('.fly__head', sec), out = $('.fly__alt', sec), mini = $('.fly__mini', sec), md = $('.fly__dot', mini), hint = $('.fly__hint', sec), N = L.length
+    const LAYER = ['Launchpad', 'Rooftops', 'Clouds', 'Above the clouds', 'Thin air', 'Edge of space', 'Orbit', 'Asteroids', 'What’s next?']
+    let W, H, d, P = [], len, u = 0, want = 0, live = false, raf = 0, last = 0, time = 0, vel = 0, drag = null, found = 0, phone
+    sec.classList.add('flying')
+    const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }, mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
+    const paper = new Image(); paper.src = 'play/clips/toi-grant-2026-10.webp'; paper.onload = () => wake()
+    // each leg goes less sideways and more upwards than the one before
+    const size = () => { W = st.clientWidth; H = st.clientHeight; phone = W < 760; d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; P = [[0, 0]]
+      for (let i = 0; i < N; i++) { const p = P[i], k = i / (N - 1); P.push(phone ? [p[0] + (i % 2 ? -1 : 1) * W * .05, p[1] + H * mix(.62, .82, k)] : [p[0] + W * mix(.62, .1, Math.sqrt(k)), p[1] + H * mix(.34, 1.02, k)]) }
+      len = sec.offsetHeight - H
+      const X = P[N][0] || 1, Y = P[N][1], m = (p) => phone ? [22 + p[0] / W * 60, 112 - p[1] / Y * 104] : [10 + p[0] / X * 120, 112 - p[1] / Y * 104]; mini._m = m
+      let s = ''; for (let i = 0; i <= 80; i++) { const [a, b] = m(at(i / 80 * N)); s += (i ? 'L' : 'M') + a.toFixed(1) + ' ' + b.toFixed(1) } $('path', mini).setAttribute('d', s) }
+    const at = (v) => { v = clamp(v, 0, N); const i = Math.min(N - 1, Math.floor(v)), t = v - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], e = P[Math.min(N, i + 2)]; return [0, 1].map((k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - e[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + e[k]) * t * t * t)) }
+    const SKY = [[0, '#FFB75E', '#FFE7B8'], [1, '#7CC9F0', '#FFE0A8'], [2.4, '#2E9FE0', '#BFE8FF'], [3.6, '#1D62C4', '#8CCBF5'], [4.6, '#152F86', '#4C86DA'], [5.5, '#0C1038', '#3B3F9E'], [6.4, '#07081C', '#1A1650'], [8, '#07081C', '#1B0F38']].map(([a, b, c]) => [a, ...[b, c].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)))])
+    const sky = (v) => { let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] < v) i++; const a = SKY[i], b = SKY[i + 1], t = clamp((v - a[0]) / (b[0] - a[0]), 0, 1), g = ctx.createLinearGradient(0, 0, 0, H); [1, 2].forEach((k) => g.addColorStop(k - 1, `rgb(${a[k].map((c, j) => Math.round(mix(c, b[k][j], t)))})`)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H) }
+    const cloud = (x, y, s, a) => { ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.beginPath(); [[0, 0, 40], [44, -18, 50], [96, -4, 42], [136, 8, 28], [-34, 10, 26]].forEach(([p, r, z]) => { ctx.moveTo(x + (p + z) * s, y + r * s); ctx.arc(x + p * s, y + r * s, z * s, 0, TAU) }); ctx.moveTo(x - 34 * s, y); ctx.lineTo(x + 136 * s, y); ctx.lineTo(x + 136 * s, y + 36 * s); ctx.lineTo(x - 34 * s, y + 36 * s); ctx.fill(); ctx.globalAlpha = 1 }
+    const town = (cx, cy) => { [[.35, '#E8895A', 150, 7], [.65, '#A8434B', 105, 21], [1, '#3B2233', 62, 43]].forEach(([k, col, h, sd], n) => { const base = H * .5 + cy * k + (phone ? 215 : 250) - n * 6; if (base - 320 > H) return; ctx.fillStyle = col; const w = [92, 76, 64][n], o = -cx * k * .5, a = Math.floor(-o / w) - 1
+      for (let i = a; i < a + W / w + 3; i++) { const x = o + i * w, z = h * (.6 + rnd(i * 3 + sd) * .8), r = rnd(i + sd * 9); ctx.fillRect(x, base - z, w + 1, z + H)
+        if (n === 0 && r > .8) { ctx.beginPath(); ctx.moveTo(x + 16, base - z); ctx.lineTo(x + 24, base - z - 110); ctx.lineTo(x + 42, base - z - 110); ctx.lineTo(x + 52, base - z); ctx.fill() }
+        if (n && r < .32) { ctx.fillRect(x + 16, base - z - 22, 26, 17); ctx.fillRect(x + 19, base - z - 6, 4, 8); ctx.fillRect(x + 35, base - z - 6, 4, 8) } else if (n && r > .74) { ctx.fillRect(x + 28, base - z - 34, 2.5, 34); ctx.fillRect(x + 18, base - z - 32, 22, 2.5); ctx.fillRect(x + 21, base - z - 24, 16, 2.5) }
+        if (n === 2) { ctx.fillStyle = '#FFD24A'; for (let j = 0; j < 4; j++) if (rnd(i * 11 + j * 5) > .45) ctx.fillRect(x + 12 + (j % 2) * 24, base - z + 14 + (j >> 1) * 22, 10, 12); ctx.fillStyle = col } } }) }
+    const rocket = (x, y, ang, s, fire) => { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+      if (fire > .02) { const f = (still ? 1 : .86 + Math.sin(time * .045) * .1 + Math.sin(time * .021) * .06) * fire; [['#EC2F86', 15, 88], ['#FFD400', 10, 58], ['#fff', 5, 30]].forEach(([c, w, l]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-w, 42); ctx.quadraticCurveTo(-w * .9, 42 + l * f * .55, 0, 42 + l * f); ctx.quadraticCurveTo(w * .9, 42 + l * f * .55, w, 42); ctx.fill() }) }
+      const face = (pts, shade, ox) => { ctx.save(); ctx.beginPath(); pts.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](...p)); ctx.closePath(); ctx.fillStyle = '#F6F0E2'; ctx.fill(); ctx.clip(); if (paper.complete && paper.naturalWidth) ctx.drawImage(paper, ox, 0, 170, 179, -46, -62, 100, 112); ctx.fillStyle = shade; ctx.fillRect(-60, -70, 120, 130); ctx.restore(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#201E1D'; ctx.lineJoin = 'round'; ctx.stroke() }
+      face([[-15, 12], [-44, 50], [-13, 40]], 'rgba(214,0,108,.72)', 0); face([[15, 12], [44, 50], [13, 40]], 'rgba(150,0,80,.82)', 0)
+      face([[0, -64], [-19, -18], [-14, 42], [0, 48]], 'rgba(255,255,255,.12)', 0); face([[0, -64], [19, -18], [14, 42], [0, 48]], 'rgba(60,40,30,.3)', 120)
+      face([[0, -64], [-19, -18], [0, -24]], 'rgba(0,136,176,.72)', 0); face([[0, -64], [19, -18], [0, -24]], 'rgba(0,80,110,.85)', 0)
+      ctx.beginPath(); ctx.arc(0, -2, 8, 0, TAU); ctx.fillStyle = '#FFD400'; ctx.fill(); ctx.stroke(); ctx.restore() }
+    const draw = () => {
+      const c = at(u), ax = W * (phone ? .16 : .36), ay = H * (phone ? .42 : .5), sx = (p) => ax + p[0] - c[0], sy = (p) => ay - (p[1] - c[1])
+      ctx.setTransform(d, 0, 0, d, 0, 0); sky(u)
+      const star = smooth(4.2, 5.8, u); if (star) for (let i = 0; i < 150; i++) { const k = .06 + rnd(i) * .16, y = (((rnd(i + 200) * H * 1.2 + c[1] * k) % (H * 1.2)) + H * 1.2) % (H * 1.2), x = (((rnd(i + 400) * W - c[0] * k) % W) + W) % W; ctx.globalAlpha = star * (.35 + rnd(i + 600) * .65) * (still ? 1 : .8 + Math.sin(time * .002 + i) * .2); ctx.fillStyle = ['#fff', '#fff', '#8FE3FF', '#FFE27A', '#FF9CC8'][i % 5]; const z = 1 + rnd(i + 800) * 2; ctx.fillRect(x, y, z, z) } ctx.globalAlpha = 1
+      if (u < 2.6) { const y = H * .3 + c[1] * .16; ctx.fillStyle = '#FFF3C4'; ctx.globalAlpha = 1 - smooth(1.8, 2.6, u); ctx.beginPath(); ctx.arc(W * .8, y, phone ? 38 : 62, 0, TAU); ctx.fill(); ctx.globalAlpha = 1 }
+      if (u > 5) { const y = -H * .25 + (c[1] - P[5][1]) * .22; ctx.fillStyle = '#EDE6D6'; ctx.beginPath(); ctx.arc(W * .86, y, phone ? 34 : 60, 0, TAU); ctx.fill(); ctx.fillStyle = '#CFC6B4'; [[-20, -14, 12], [16, 10, 16], [-10, 26, 8]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(W * .86 + a * (phone ? .55 : 1), y + b * (phone ? .55 : 1), r * (phone ? .55 : 1), 0, TAU); ctx.fill() }) }
+      if (u > 4.3) { const R = Math.max(W, H) * 1.5, rise = smooth(4.3, 5.4, u) - smooth(6.4, 7.6, u) * 1.3, y = H + R - rise * H * .24; ctx.fillStyle = 'rgba(120,215,255,.35)'; ctx.beginPath(); ctx.arc(W / 2, y, R + 14, 0, TAU); ctx.fill(); ctx.fillStyle = '#1279C9'; ctx.beginPath(); ctx.arc(W / 2, y, R, 0, TAU); ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#3BA55C'; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.ellipse(W * (i / 6), y - R + 60 + rnd(i) * 90, (90 + rnd(i + 9) * 90) * (phone ? .3 : 1), (24 + rnd(i + 5) * 26) * (phone ? .5 : 1), .2, 0, TAU); ctx.fill() } ctx.restore() }
+      for (let i = 0; i < 26; i++) { const k = .55 + rnd(i + 50) * .75, wy = mix(P[1][1] * .7, P[4][1], rnd(i + 70)), y = ay - (wy - c[1]) * k, x = ((rnd(i + 90) * (W + 500) - c[0] * k * .5 + (still ? 0 : time * .006 * k)) % (W + 500) + W + 500) % (W + 500) - 250; if (y > -90 && y < H + 90) cloud(x, y, k * (phone ? .6 : 1), .5 + k * .3) }
+      town(c[0], c[1])
+      ctx.lineCap = 'round'; const line = (a, b, col, w, dash, ox) => { ctx.setLineDash(dash); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); let f = 0; for (let v = Math.max(a, u - 2.5); v <= Math.min(b, u + 2.5) + .001; v += .04) { const p = at(Math.min(v, b)); ctx[f++ ? 'lineTo' : 'moveTo'](sx(p) + ox, sy(p) + ox) } ctx.stroke(); ctx.setLineDash([]) }
+      line(0, N - 1, 'rgba(255,255,255,.75)', 3, [2, 12], 0); line(N - 1, N, '#FFD400', 4, [2, 14], 0)
+      if (u > .01) { line(0, u, '#0088B0', 6, [], -4); line(0, u, '#D6006C', 6, [], 4); line(0, u, '#FFD400', 6, [], 0) }
+      for (let i = 0; i < N; i++) { const x = sx(P[i]), y = sy(P[i]); if (y < -40 || y > H + 40) continue; ctx.fillStyle = u >= i - .02 ? '#FFD400' : '#fff'; ctx.strokeStyle = '#201E1D'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 11, 0, TAU); ctx.fill(); ctx.stroke() }
+      const p1 = at(u - .03), p2 = at(u + .03), boost = smooth(4.95, 5.15, u) * (1 - smooth(5.7, 6, u)), ang = u < .05 ? mix(0, Math.atan2(p2[0] - p1[0], p2[1] - p1[1]), u / .05) : Math.atan2(p2[0] - p1[0], p2[1] - p1[1]), sh = still ? 0 : boost * 2.4
+      if (u > 5.02 && u < 6.2) { const f = u - 5.02, b = at(5.02), x = sx(b) - f * 60, y = sy(b) + f * 40; ctx.save(); ctx.translate(x, y); ctx.rotate(f * 5); ctx.fillStyle = '#D6006C'; ctx.strokeStyle = '#201E1D'; ctx.lineWidth = 2; ctx.fillRect(-13, -20, 26, 40); ctx.strokeRect(-13, -20, 26, 40); ctx.restore() }
+      rocket(ax + Math.sin(time * .09) * sh, ay + Math.cos(time * .11) * sh, ang, phone ? .78 : 1.15, u < .02 ? 0 : clamp(.45 + Math.abs(vel) * 260, 0, 1.1) + boost * 1.3)
+      L.forEach((li, i) => { const o = 1 - smooth(.4, .58, Math.abs(u - i)), x = phone ? W * .3 : sx(P[i]) + 76, y = sy(P[i]) + (phone ? -70 : i < 2 ? 26 : -40); li.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; li.style.opacity = o.toFixed(2); li.style.visibility = o > .02 ? 'visible' : 'hidden' })
+      rocks.forEach((r, i) => { const w = (phone ? [[.62, 1.1], [.9, .47], [.5, .36], [.95, .98], [.8, .28]] : [[.6, .62], [.8, .34], [.55, .16], [.86, .82], [.7, -.06]])[i], b = at(7.45), x = (phone ? .24 + w[0] * .62 : w[0]) * W, y = H * w[1] + (c[1] - b[1]) * .8; r.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; r.style.visibility = u > 6.3 && y > -120 && y < H + 60 ? 'visible' : 'hidden' })
+      const e = P[N]; q.style.transform = `translate(${sx(e).toFixed(1)}px,${sy(e).toFixed(1)}px) translate(-50%,-165%)`; q.style.visibility = u > 6.9 ? 'visible' : 'hidden'
+      head.style.opacity = (1 - smooth(.25, .6, u)).toFixed(2); hint.style.opacity = (1 - smooth(.05, .3, u)).toFixed(2)
+      const m = mini._m(c); md.setAttribute('cx', m[0]); md.setAttribute('cy', m[1]); out.textContent = LAYER[Math.round(u)]
+    }
+    const tick = (now) => { const dt = Math.min(50, now - last || 16); last = now; time += dt; want = clamp(-sec.getBoundingClientRect().top / len, 0, 1) * N; const o = u; u += (want - u) * (still ? 1 : 1 - Math.pow(.0001, dt / 1000 * 1.1)); if (Math.abs(want - u) < .0005) u = want; vel = (u - o) / dt; draw(); raf = live && (!still || u !== o) ? requestAnimationFrame(tick) : 0 }
+    const wake = () => { if (!raf && live) { last = 0; raf = requestAnimationFrame(tick) } }
+    const go = (v) => scrollTo({ top: scrollY + sec.getBoundingClientRect().top + clamp(v, 0, N) / N * len, behavior: 'instant' })
+    // drag the rocket along its path, or the dot on the small map
+    const mv = (e) => { const b = mini.getBoundingClientRect(), y = (e.clientY - b.top) / b.height * 120, x = (e.clientX - b.left) / b.width * 140; let best = 0, bd = 1e9; for (let i = 0; i <= 160; i++) { const m = mini._m(at(i / 160 * N)), D = (m[0] - x) ** 2 + (m[1] - y) ** 2; if (D < bd) { bd = D; best = i / 160 * N } } go(best) }
+    mini.addEventListener('pointerdown', (e) => { e.preventDefault(); mini.setPointerCapture(e.pointerId); mv(e); mini.onpointermove = mv }); ['pointerup', 'pointercancel'].forEach((t) => mini.addEventListener(t, () => { mini.onpointermove = null }))
+    const grip = $('.fly__grip', st); grip.addEventListener('pointerdown', (e) => { e.preventDefault(); grip.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY, want] })
+    grip.addEventListener('pointermove', (e) => { if (!drag) return; const a = at(drag[2] - .05), b = at(drag[2] + .05), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, m = ((e.clientX - drag[0]) * (b[0] - a[0]) - (e.clientY - drag[1]) * (b[1] - a[1])) / l; drag = [e.clientX, e.clientY, clamp(drag[2] + m * 2 * .1 / l, 0, N)]; go(drag[2]) })
+    ;['pointerup', 'pointercancel'].forEach((t) => grip.addEventListener(t, () => { drag = null }))
+    grip.addEventListener('keydown', (e) => { const k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); go(Math.round(want) + k) } })
+    const msg = $('.fly__found', sec); rocks.forEach((r) => r.addEventListener('click', () => { if (r.classList.contains('hit')) return; r.classList.add('hit'); r.setAttribute('aria-label', 'Found'); found++; msg.textContent = found < rocks.length ? `${found} of ${rocks.length} found` : 'All five found. The real ones are much harder to spot.' }))
+    q.addEventListener('click', () => { $('#postcard').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => $('#pcMsg').focus({ preventScroll: true }), still ? 0 : 900) })
+    size(); draw(); near(sec, (v) => { live = v; wake() }); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', () => { size(); wake() })
+  })
+
   // ---------- postcard
   run('postcard', (f) => {
     const q = $('.qm', f), m = $('textarea', f); m.addEventListener('input', () => { q.textContent = m.value.trim().length > 12 ? '!' : '?' })

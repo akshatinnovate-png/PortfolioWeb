@@ -85,3 +85,23 @@ html.pl-on .press__more{margin-top:14px}.vx__btn{position:absolute;right:26px;to
 .vx__big{max-width:min(94vw,1000px);max-height:92svh;padding:14px;border:3px solid var(--ink);background:#fff;overflow:auto}.vx__big::backdrop{background:rgba(20,18,17,.8)}
 .vx__big img{display:block;max-width:100%;max-height:76svh;width:auto;height:auto;margin:14px auto 0}
 @media (max-width:760px){html.pl-on .press{height:max(760px,108svh)}html.pl-on .press__box{width:84vw;height:62svh;padding:18px 18px 14px}.vx__btn{position:static;align-self:flex-start;margin-top:10px}}
+/* trajectory: a tall sky that you scroll up through */
+.fly__stops{list-style:none;margin:50px 0 0;padding:0;display:grid;gap:34px}.fly__stops img{display:block;width:auto;height:auto;max-width:220px;max-height:180px;margin-bottom:12px}
+.fly__when{font:500 13px var(--mono);color:var(--c-700)}.fly__stops h3{margin:6px 0 8px;font-size:30px;line-height:1.1;letter-spacing:-.02em}.fly__stops p{max-width:44ch;font-size:17px;line-height:1.45}
+.fly__found{position:absolute;right:max(60px,var(--gutter));bottom:26px;max-width:min(60vw,380px);padding:10px 14px;background:#FFD400;border:2px solid var(--ink);font:500 14px/1.4 var(--mono)}.fly__found:empty{display:none}.flying .fly__stops p{max-width:none}
+.traj.flying{height:680svh;padding:0;margin-bottom:120px;background:#07081C}.flying .fly{position:sticky;top:0;height:100svh;overflow:hidden}
+.flying canvas{position:absolute;inset:0;width:100%;height:100%}
+.flying .fly__head{position:absolute;left:var(--gutter);top:100px;pointer-events:none}.flying .fly__head h2{margin-top:14px;font-size:clamp(38px,5.4vw,84px)}
+.flying .kicker{color:var(--ink)}
+.flying .fly__stops{position:absolute;inset:0;margin:0;display:block;pointer-events:none}
+.flying .fly__stops li{position:absolute;left:0;top:0;display:flex;gap:18px;align-items:flex-start;width:min(540px,50vw);padding:18px 20px;background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 rgba(20,14,30,.55);will-change:transform;pointer-events:auto}
+.flying .fly__stops li>a{flex:none}.flying .fly__stops img{width:auto;max-width:170px;max-height:190px;margin:0;border:1px solid var(--ink)}
+.fly__rock,.fly__q,.fly__grip{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;visibility:hidden}
+.fly__rock svg{display:block;transition:transform .25s}.fly__rock:hover svg{transform:rotate(20deg) scale(1.1)}.fly__rock.hit{border-radius:50%;box-shadow:0 0 0 5px #07081C,0 0 0 9px #FFD400}
+.fly__q{width:120px;height:120px;border:4px solid var(--ink);border-radius:50%;background:#FFD400;color:var(--ink);font:700 72px/1 var(--serif);box-shadow:0 0 0 8px rgba(255,212,0,.3)}.fly__q:hover{background:#fff}
+.fly__q span{position:absolute;left:50%;top:-44px;transform:translateX(-50%);white-space:nowrap;color:#fff;font:500 16px var(--mono)}
+.fly__grip{visibility:visible;left:36%;top:50%;width:120px;height:150px;margin:-75px 0 0 -60px;cursor:grab;touch-action:none}.fly__grip:active{cursor:grabbing}
+.fly__hint{position:absolute;left:36%;bottom:26px;transform:translateX(-50%);padding:8px 14px;background:#FFD400;border:2px solid var(--ink);font:500 14px var(--mono);white-space:nowrap;pointer-events:none}
+.fly__map{position:absolute;left:var(--gutter);bottom:26px;width:164px;padding:8px 10px;background:#fff;border:3px solid var(--ink)}.fly__mini{display:block;width:100%;cursor:pointer;touch-action:none}.fly__alt{display:block;font:500 13px var(--mono)}
+@media (max-width:760px){.flying .fly__stops li{display:block;width:66vw;padding:14px 15px}.flying .fly__stops li>a{display:none}.flying .fly__stops h3{font-size:24px}.flying .fly__stops p{font-size:16px}
+.fly__grip{left:16%;top:42%;width:84px;height:110px;margin:-55px 0 0 -42px}.fly__hint{left:auto;right:16px;transform:none;bottom:20px}.fly__map{width:96px;left:14px;bottom:20px;padding:6px}.fly__alt{font-size:12px}.flying .fly__head{top:86px}.fly__q span{left:14px;transform:none}.fly__q{width:96px;height:96px;font-size:56px}.fly__found{right:16px;bottom:20px}}
