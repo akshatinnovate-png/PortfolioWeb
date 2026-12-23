@@ -2125,16 +2125,64 @@ ul.globe-stops {
 
 @media (max-width: 900px) {
   .globe-copy {
-    top: auto;
-    bottom: 28px;
+    inset: auto 0 0;
     translate: none;
     width: auto;
-    right: var(--gutter);
+    gap: 14px;
+    padding: 18px var(--gutter) 22px;
+    background: var(--bg);
+  }
+
+  .globe-copy h2 {
+    font-size: clamp(38px, 11.5vw, 72px);
+  }
+
+  .globe-copy .lede {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  /* place names in a row; the latest stop also shows its note */
+  ul.globe-stops {
+    position: relative;
+    flex-flow: row wrap;
+    gap: 6px 16px;
+    padding: 0 0 66px;
+  }
+
+  .globe-stops li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .globe-stops br {
+    display: none;
+  }
+
+  .globe-stops .note {
+    display: none;
+  }
+
+  .globe-stops .is-now .note {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 58px;
+    line-height: 1.4;
   }
 
   .globe-hud {
-    top: 80px;
-    bottom: auto;
+    display: none;
+  }
+}
+
+/* short phones: the globe needs the room more than the summary does */
+@media (max-width: 900px) and (max-height: 720px) {
+  .globe-copy .lede {
+    display: none;
   }
 }
 
@@ -3095,7 +3143,7 @@ ul.globe-stops {
     <div>
       <p class="hx__name">Akshat<br>Sarkar</p>
       <p class="hx__line"><mark>Class 9, Jamshedpur. He builds AI, robots and a &#8377;50 tape that might catch gas leaks.</mark></p>
-      <div class="hx__btns"><a class="btn btn--magenta" href="#work" data-cursor="Play">Play with his projects</a><button type="button" class="btn pl" id="hxNext" data-cursor="Print">Print another picture</button></div>
+      <div class="hx__btns"><a class="btn btn--magenta" href="#work" data-cursor="Play">Play with his projects</a><a class="btn" href="30-seconds.html" data-cursor="Read">Read in 30 seconds</a><button type="button" class="btn pl" id="hxNext" data-cursor="Print">Print another picture</button></div>
     </div>
     <div class="hx__art pl"><canvas id="hxDots" role="img" aria-label="A portrait of Akshat made of coloured ink dots. The dots move away from your cursor, and a click prints the next picture."></canvas></div>
   </div>
@@ -3932,6 +3980,7 @@ ul.globe-stops {
     <div class="foot__row">
       <div class="foot__links">
         <a class="btn" href="mailto:akshat.innovate@gmail.com" data-cursor="Email">akshat.innovate@gmail.com</a>
+        <a class="btn btn--ghost" href="30-seconds.html" data-cursor="Read">One-page version</a>
         <a class="btn btn--ghost" href="https://github.com/akshatinnovate-png" target="_blank" rel="noopener" data-cursor="Code">GitHub</a>
         <a class="btn btn--ghost" href="https://www.linkedin.com/in/akshat-sarkar-533920436/" target="_blank" rel="noopener" data-cursor="Connect">LinkedIn</a>
         <a class="btn btn--ghost" href="#top" data-cursor="Top">&#8593; Back to top</a>
@@ -4860,9 +4909,92 @@ function initCounters() {
    HERO — CMYK halftone sky (three rotated screens, multiplied)
    ========================================================================== */
 
+function glProgram(gl, VS, FS) {
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n" + FS]]) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    gl.attachShader(prog, sh);
+  }
+  gl.bindAttribLocation(prog, 0, "p");
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.warn(gl.getProgramInfoLog(prog));
+    return null;
+  }
+  gl.useProgram(prog);
+  gl.enableVertexAttribArray(0);
+  return prog;
+}
+const glColour = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+
+/* The sky's dots on the graphics card, or null if there isn't one to use. */
+function skyDots(canvas, onLost) {
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: true });
+  if (!gl) return null;
+  const prog = glProgram(gl, `
+    attribute vec3 p; uniform vec2 res; uniform vec3 brush; uniform float dpr, maxR; varying vec2 mid; varying float r;
+    void main() {
+      float d = p.z + brush.z * max(0.0, 1.0 - distance(p.xy, brush.xy) / 200.0);
+      r = sqrt(clamp(d, 0.0, 1.0)) * maxR;
+      bool on = d > 0.04 && r >= 0.45;
+      r *= dpr; mid = vec2(p.x, res.y - p.y) * dpr;
+      gl_Position = on ? vec4(mid / (res * dpr) * 2.0 - 1.0, 0.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
+      gl_PointSize = r * 2.0 + 2.0;
+    }`, `
+    uniform vec3 col; varying vec2 mid; varying float r;
+    void main() { gl_FragColor = vec4(mix(vec3(1.0), col, clamp(r + 0.5 - distance(gl_FragCoord.xy, mid), 0.0, 1.0)), 1.0); }`);
+  if (!prog) return null;
+  const U = {};
+  for (const n of ["res", "brush", "dpr", "maxR", "col"]) U[n] = gl.getUniformLocation(prog, n);
+  const cols = [INK.cyan, INK.magenta, INK.yellow].map(glColour);
+  const bg = glColour(INK.bg);
+  const bufs = [0, 1, 2].map(() => ({ b: gl.createBuffer(), n: 0 }));
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.DST_COLOR, gl.ZERO);
+  gl.clearColor(bg[0], bg[1], bg[2], 1);
+  canvas.addEventListener("webglcontextlost", onLost);
+  return {
+    upload(i, data) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs[i].b);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+      bufs[i].n = data.length / 3;
+    },
+    draw(cv, maxR, brush, bloom) {
+      const W = cv.canvas.width;
+      const H = cv.canvas.height;
+      if (canvas.width !== W || canvas.height !== H) {
+        canvas.width = W;
+        canvas.height = H;
+      }
+      gl.viewport(0, 0, W, H);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(U.res, cv.w, cv.h);
+      gl.uniform1f(U.dpr, cv.dpr);
+      gl.uniform1f(U.maxR, maxR);
+      bufs.forEach((k, i) => {
+        gl.uniform3f(U.brush, brush.x, brush.y, [-0.4, 0.55 + bloom * 0.6, 0][i]);
+        gl.uniform3fv(U.col, cols[i]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, k.b);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.POINTS, 0, k.n);
+      });
+    },
+  };
+}
+
 function initHeroField() {
   const canvas = $("#heroField");
-  const cv = makeCanvas(canvas, null, 3e6);
+  const skyCanvas = el("canvas", { class: "hero__field", "aria-hidden": "true" });
+  let sky = null;
+  try {
+    sky = skyDots(skyCanvas, () => { sky = null; skyCanvas.remove(); });
+  } catch (err) {
+    console.warn(err);
+  }
+  if (sky) canvas.before(skyCanvas);
+  const cv = makeCanvas(canvas, null, sky ? 5e6 : 1.4e6);
   const plates = [
     { color: INK.cyan, angle: (15 * Math.PI) / 180, off: [0, 0] },
     { color: INK.magenta, angle: (75 * Math.PI) / 180, off: [1.3, 0.9] },
@@ -4906,54 +5038,79 @@ function initHeroField() {
     return clamp((n + 0.05) * 0.9, 0, 1) * vf * 0.55;
   }
 
-  function draw(t, dt) {
-    acc += dt;
-    if (acc < 1 / 32 && !REDUCED) return;
-    acc = 0;
-    bloom = Math.max(0, bloom - dt * 1.4);
-    const { ctx, w, h } = cv;
-    ctx.clearRect(0, 0, w, h);
-    const s = w < 700 ? 9 : 12;
-    const maxR = s * 0.62;
-    const hLimit = Math.min(h, Math.max(window.innerHeight * 0.9, 700));
-    ctx.globalCompositeOperation = "multiply";
-    plates.forEach((pl, pi) => {
+  /* Every dot's place is worked out once per size. The cloud strength is
+     refreshed for one plate at a time, because it drifts too slowly to notice. */
+  let grid = null;
+  let turn = 0;
+  let hLimit = 0;
+  let spacing = 12;
+  function layout() {
+    const { w, h } = cv;
+    const s = (spacing = w < 700 ? 9 : 12);
+    hLimit = Math.min(h, Math.max(window.innerHeight * 0.9, 700));
+    grid = { key: w + "x" + h, plates: [] };
+    for (const pl of plates) {
       const ca = Math.cos(pl.angle);
       const sa = Math.sin(pl.angle);
-      const corners = [
-        [0, 0],
-        [w, 0],
-        [0, hLimit],
-        [w, hLimit],
-      ].map(([x, y]) => [x * ca + y * sa, -x * sa + y * ca]);
-      const minI = Math.floor(Math.min(...corners.map((c) => c[0])) / s) - 1;
-      const maxI = Math.ceil(Math.max(...corners.map((c) => c[0])) / s) + 1;
-      const minJ = Math.floor(Math.min(...corners.map((c) => c[1])) / s) - 1;
-      const maxJ = Math.ceil(Math.max(...corners.map((c) => c[1])) / s) + 1;
-      ctx.fillStyle = pl.color;
-      ctx.beginPath();
-      for (let i = minI; i <= maxI; i++) {
-        const gx = i * s;
-        for (let j = minJ; j <= maxJ; j++) {
-          const gy = j * s;
-          const x = gx * ca - gy * sa + pl.off[0];
-          const y = gx * sa + gy * ca + pl.off[1];
+      const reach = Math.ceil(Math.hypot(w, hLimit) / s) + 1;
+      const pts = [];
+      for (let i = -reach; i <= reach; i++) {
+        for (let j = -reach; j <= reach; j++) {
+          const x = i * s * ca - j * s * sa + pl.off[0];
+          const y = i * s * sa + j * s * ca + pl.off[1];
+          /* the clouds fade out completely at 62% of the height, but the
+             pointer still leaves ink below that */
           if (x < -s || y < -s || x > w + s || y > hLimit) continue;
-          let d = density(pi, x, y, w, hLimit, t);
-          const dx = x - brush.x;
-          const dy = y - brush.y;
-          const dist2 = dx * dx + dy * dy;
-          if (dist2 < 40000) {
-            const k = 1 - Math.sqrt(dist2) / 200;
-            if (pi === 1) d += k * (0.55 + bloom * 0.6);
-            else if (pi === 0) d -= k * 0.4;
-          }
-          if (d <= 0.04) continue;
-          const r = Math.sqrt(clamp(d, 0, 1)) * maxR;
-          if (r < 0.45) continue;
-          ctx.moveTo(x + r, y);
-          ctx.arc(x, y, r, 0, TAU);
+          pts.push(x, y, 0);
         }
+      }
+      grid.plates.push(new Float32Array(pts));
+    }
+  }
+  function refresh(pi, t) {
+    const a = grid.plates[pi];
+    for (let i = 0; i < a.length; i += 3) a[i + 2] = density(pi, a[i], a[i + 1], cv.w, hLimit, t);
+    if (sky) sky.upload(pi, a);
+  }
+
+  function draw(t, dt) {
+    acc += dt;
+    if (acc < (sky ? 1 / 40 : 1 / 24)) return;
+    bloom = Math.max(0, bloom - acc * 1.4);
+    acc = 0;
+    if (!grid || grid.key !== cv.w + "x" + cv.h) {
+      layout();
+      for (let i = 0; i < 3; i++) refresh(i, t);
+    } else {
+      turn = (turn + 1) % 3;
+      refresh(turn, t);
+    }
+    const maxR = spacing * 0.62;
+    if (sky) {
+      sky.draw(cv, maxR, brush, bloom);
+      return;
+    }
+    const { ctx, w, h } = cv;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "multiply";
+    grid.plates.forEach((a, pi) => {
+      ctx.fillStyle = plates[pi].color;
+      ctx.beginPath();
+      for (let i = 0; i < a.length; i += 3) {
+        const x = a[i];
+        const y = a[i + 1];
+        let d = a[i + 2];
+        const dist2 = (x - brush.x) ** 2 + (y - brush.y) ** 2;
+        if (dist2 < 40000) {
+          const k = 1 - Math.sqrt(dist2) / 200;
+          if (pi === 1) d += k * (0.55 + bloom * 0.6);
+          else if (pi === 0) d -= k * 0.4;
+        }
+        if (d <= 0.04) continue;
+        const r = Math.sqrt(clamp(d, 0, 1)) * maxR;
+        if (r < 0.45) continue;
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, TAU);
       }
       ctx.fill();
     });
@@ -5827,11 +5984,6 @@ function globeDots(canvas, LAND, SEA, onLost) {
     }`;
   /* each dot is a soft-edged square, the same as the 2D canvas would draw */
   const FS = `
-    #ifdef GL_FRAGMENT_PRECISION_HIGH
-    precision highp float;
-    #else
-    precision mediump float;
-    #endif
     uniform vec3 edge; uniform float mult, alpha; varying vec2 mid; varying float s; varying vec3 col;
     void main() {
       if (edge.z > 0.0 && distance(gl_FragCoord.xy, edge.xy) < edge.z) discard;
@@ -5839,23 +5991,11 @@ function globeDots(canvas, LAND, SEA, onLost) {
       vec2 c = clamp(min(d + 0.5, vec2(h)) - max(d - 0.5, vec2(-h)), 0.0, 1.0); float a = c.x * c.y;
       gl_FragColor = mult > 0.5 ? vec4(mix(vec3(1.0), col, a), 1.0) : vec4(col, a * alpha);
     }`;
-  const prog = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    gl.attachShader(prog, sh);
-  }
-  gl.bindAttribLocation(prog, 0, "p");
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    console.warn("globe:", gl.getProgramInfoLog(prog));
-    return null;
-  }
-  gl.useProgram(prog);
+  const prog = glProgram(gl, VS, FS);
+  if (!prog) return null;
   const U = {};
   for (const n of ["rot", "disc", "res", "off", "size", "dpr", "rim", "colA", "colB", "edge", "mult", "alpha"]) U[n] = gl.getUniformLocation(prog, n);
-  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const rgb = glColour;
   const C = { cyan: rgb(INK.cyan), magenta: rgb(INK.magenta), yellow: rgb(INK.yellow), ink: rgb(INK.ink), bg: rgb(INK.bg) };
 
   /* halftone rings round the edge, cyan one side and magenta the other */
@@ -5880,7 +6020,6 @@ function globeDots(canvas, LAND, SEA, onLost) {
     gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
     gl.drawArrays(gl.POINTS, 0, b.n);
   };
-  gl.enableVertexAttribArray(0);
   gl.enable(gl.BLEND);
   gl.clearColor(C.bg[0], C.bg[1], C.bg[2], 1);
   canvas.addEventListener("webglcontextlost", onLost);
@@ -5988,6 +6127,10 @@ function initGlobe() {
   let easedP = 0;
   let lastT = -1;
   let hudText = "";
+  const copy = $(".globe-copy", sec);
+  let sized = "";
+  let roomH = 0;
+  let nowOn = null;
 
   const toVec = (lat, lon) => {
     const p = (lat * Math.PI) / 180;
@@ -6003,7 +6146,7 @@ function initGlobe() {
   places.forEach((p) => {
     p.tag = el("span", { class: "globe-tag", text: p.name });
     tagsHost.appendChild(p.tag);
-    p.li = el("li", {}, [el("i"), el("span", { html: `<b>${p.name}</b><br>${p.note}` })]);
+    p.li = el("li", {}, [el("i"), el("span", { html: `<b>${p.name}</b><br><span class="note">${p.note}</span>` })]);
     stopsEl.appendChild(p.li);
   });
 
@@ -6074,14 +6217,20 @@ function initGlobe() {
     const zoom = smooth(invLerp(0.42, 0.85, p));
     const minDim = Math.min(w, h);
     const mobile = w < 900;
+    /* on phones the globe gets the space above the words */
+    if (mobile && sized !== w + "x" + h + copy.offsetHeight) {
+      sized = w + "x" + h + copy.offsetHeight;
+      roomH = Math.max(150, h - copy.offsetHeight - 64);
+    }
+    const phoneR = Math.min(w * 0.44, roomH * 0.46);
     state.lon = lerp(((autoLon + 180) % 360) - 180, home.lon - 4, toIndia);
     state.lat = lerp(12, home.lat - 2, toIndia);
     state.lonR = (state.lon * Math.PI) / 180;
     state.latR = (state.lat * Math.PI) / 180;
     syncTrig();
-    state.R = lerp(minDim * (mobile ? 0.42 : 0.46), minDim * (mobile ? 1.5 : 2.3), zoom);
+    state.R = mobile ? lerp(phoneR, phoneR * 4, zoom) : lerp(minDim * 0.46, minDim * 2.3, zoom);
     state.cx = lerp(w * (mobile ? 0.5 : 0.68), w * (mobile ? 0.5 : 0.66), zoom);
-    state.cy = lerp(h * (mobile ? 0.36 : 0.52), h * (mobile ? 0.4 : 0.5), zoom);
+    state.cy = mobile ? 64 + roomH / 2 : lerp(h * 0.52, h * 0.5, zoom);
 
     ctx.clearRect(0, 0, w, h);
 
@@ -6261,6 +6410,16 @@ function initGlobe() {
       if (vis !== pl.vis) pl.tag.style.opacity = (pl.vis = vis) ? 1 : 0;
       if (pl.active !== pl.lit) pl.li.classList.toggle("is-on", (pl.lit = pl.active));
     });
+
+    let latest = null;
+    places.forEach((pl) => {
+      if (pl.active) latest = pl;
+    });
+    if (latest !== nowOn) {
+      if (nowOn) nowOn.li.classList.remove("is-now");
+      if (latest) latest.li.classList.add("is-now");
+      nowOn = latest;
+    }
 
     const text = `LAT ${state.lat.toFixed(2)}° ${state.lat >= 0 ? "N" : "S"}<br>LON ${Math.abs(state.lon).toFixed(2)}° ${state.lon >= 0 ? "E" : "W"}<br>ZOOM ${(state.R / (minDim * 0.46)).toFixed(1)}×<br>ROUTES ${activeCount} / ${places.length - 1}`;
     if (text !== hudText) hud.innerHTML = hudText = text;
