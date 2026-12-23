@@ -1530,6 +1530,12 @@ p {
     translate 0.2s;
 }
 
+/* the last ones open leftwards, or they stick out of the page */
+.langbar__seg:nth-last-child(-n + 2) .langbar__tip {
+  left: auto;
+  right: 0;
+}
+
 .langbar__seg:hover .langbar__tip {
   opacity: 1;
   translate: 0 0;
@@ -3008,8 +3014,8 @@ ul.globe-stops {
   "duration": "PT50S"
 }
 </script>
-<link rel="stylesheet" href="projects/stack.css?v=3">
-<link rel="stylesheet" href="play/play.css?v=3">
+<link rel="stylesheet" href="projects/stack.css?v=4">
+<link rel="stylesheet" href="play/play.css?v=4">
 <script>document.documentElement.classList.add("pl-on")</script>
 </head>
 <body class="is-booting">
@@ -4390,15 +4396,15 @@ const Noise = (function () {
    Canvas helper — keeps a canvas sized to its box at device pixel ratio
    -------------------------------------------------------------------------- */
 
-function makeCanvas(canvas, onResize) {
+function makeCanvas(canvas, onResize, maxPixels) {
   const ctx = canvas.getContext("2d");
   const state = { canvas, ctx, w: 0, h: 0, dpr: 1 };
   let first = true;
   function resize() {
     const r = canvas.getBoundingClientRect();
-    const dpr = DPR();
     const w = Math.max(1, Math.round(r.width));
     const h = Math.max(1, Math.round(r.height));
+    const dpr = maxPixels ? Math.min(DPR(), Math.sqrt(maxPixels / (w * h))) : DPR();
     if (w === state.w && h === state.h && dpr === state.dpr) return;
     state.w = w;
     state.h = h;
@@ -4672,15 +4678,35 @@ function initPressLean() {
   if (REDUCED) return;
   let nx = 0;
   let ny = 0;
-  const root = document.documentElement;
+  /* Only the printed titles that are on screen get the new values. Setting them
+     on the root made the browser restyle the entire page on every frame. */
+  const shown = new Set();
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (e.isIntersecting) {
+          shown.add(e.target);
+          last = "";
+        } else shown.delete(e.target);
+      }),
+    { rootMargin: "80px" }
+  );
+  $$(".cmyk-head, .cmyk-num").forEach((n) => io.observe(n));
+  let last = "";
   Loop.add(
     null,
     (t) => {
       const wobble = Pointer.moved ? 0 : Math.sin(t * 0.7);
       nx = lerp(nx, Pointer.moved ? Pointer.nx : wobble, 0.06);
       ny = lerp(ny, Pointer.moved ? Pointer.ny : Math.cos(t * 0.5), 0.06);
-      root.style.setProperty("--press-nx", nx.toFixed(3));
-      root.style.setProperty("--press-ny", ny.toFixed(3));
+      const x = nx.toFixed(3);
+      const y = ny.toFixed(3);
+      if (x + y === last) return;
+      last = x + y;
+      shown.forEach((n) => {
+        n.style.setProperty("--press-nx", x);
+        n.style.setProperty("--press-ny", y);
+      });
     },
     { always: true }
   );
@@ -4696,6 +4722,7 @@ function initNav() {
   const side = $$("#sidenav a");
   const targets = side.map((a) => $(a.getAttribute("href")));
   let lastActive = -1;
+  let seen = "";
 
   Loop.add(
     null,
@@ -4703,6 +4730,8 @@ function initNav() {
       const y = Scroll.y;
       nav.classList.toggle("is-hidden", Scroll.dir > 0 && y > 400 && Math.abs(Scroll.v) > 30);
       const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (seen === y + "/" + max) return;
+      seen = y + "/" + max;
       const p = max > 0 ? y / max : 0;
       prog.forEach((s, i) => {
         const local = clamp(p * 4 - i, 0, 1);
@@ -4833,7 +4862,7 @@ function initCounters() {
 
 function initHeroField() {
   const canvas = $("#heroField");
-  const cv = makeCanvas(canvas);
+  const cv = makeCanvas(canvas, null, 3e6);
   const plates = [
     { color: INK.cyan, angle: (15 * Math.PI) / 180, off: [0, 0] },
     { color: INK.magenta, angle: (75 * Math.PI) / 180, off: [1.3, 0.9] },
@@ -5776,13 +5805,144 @@ function initTerminals() {
    GLOBE — halftone Earth printed in three plates, scroll-driven to India
    ========================================================================== */
 
+/* All the globe's dots in five draw calls. Returns null if there is no real
+   graphics card to use; onLost runs if the browser takes it away later. */
+function globeDots(canvas, LAND, SEA, onLost) {
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: true });
+  if (!gl) return null;
+  const VS = `
+    attribute vec3 p; uniform vec4 rot; uniform vec3 disc; uniform vec2 res, off, size;
+    uniform float dpr, rim; uniform vec3 colA, colB; varying vec2 mid; varying float s; varying vec3 col;
+    void main() {
+      vec2 at; col = colA; float z = 1.0;
+      if (rim > 0.5) { at = disc.xy + p.xy * disc.z; s = abs(p.z); if (p.z < 0.0) col = colB; }
+      else {
+        float z1 = p.x * rot.y + p.z * rot.x; z = p.y * rot.w + z1 * rot.z;
+        at = disc.xy + vec2(p.x * rot.x - p.z * rot.y, z1 * rot.w - p.y * rot.z) * disc.z + off;
+        s = size.x + size.y * z;
+      }
+      s *= dpr; mid = vec2(at.x, res.y - at.y) * dpr;
+      gl_Position = z > 0.01 ? vec4(mid / (res * dpr) * 2.0 - 1.0, 0.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
+      gl_PointSize = s + 2.0;
+    }`;
+  /* each dot is a soft-edged square, the same as the 2D canvas would draw */
+  const FS = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    uniform vec3 edge; uniform float mult, alpha; varying vec2 mid; varying float s; varying vec3 col;
+    void main() {
+      if (edge.z > 0.0 && distance(gl_FragCoord.xy, edge.xy) < edge.z) discard;
+      vec2 d = gl_FragCoord.xy - mid; float h = s * 0.5;
+      vec2 c = clamp(min(d + 0.5, vec2(h)) - max(d - 0.5, vec2(-h)), 0.0, 1.0); float a = c.x * c.y;
+      gl_FragColor = mult > 0.5 ? vec4(mix(vec3(1.0), col, a), 1.0) : vec4(col, a * alpha);
+    }`;
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    gl.attachShader(prog, sh);
+  }
+  gl.bindAttribLocation(prog, 0, "p");
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    console.warn("globe:", gl.getProgramInfoLog(prog));
+    return null;
+  }
+  gl.useProgram(prog);
+  const U = {};
+  for (const n of ["rot", "disc", "res", "off", "size", "dpr", "rim", "colA", "colB", "edge", "mult", "alpha"]) U[n] = gl.getUniformLocation(prog, n);
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const C = { cyan: rgb(INK.cyan), magenta: rgb(INK.magenta), yellow: rgb(INK.yellow), ink: rgb(INK.ink), bg: rgb(INK.bg) };
+
+  /* halftone rings round the edge, cyan one side and magenta the other */
+  const ringPts = [];
+  for (let ring = 0; ring < 7; ring++) {
+    for (let i = 0; i < 180; i++) {
+      const a = (i / 180) * TAU + ring * 0.02;
+      const side = Math.cos(a + Math.PI * 0.25);
+      const sz = (1.1 + Math.abs(side) * 2.4) * (1 - ring / 7);
+      if (sz >= 0.5) ringPts.push(Math.cos(a) * (1 + ring * 0.018), Math.sin(a) * (1 + ring * 0.018), side > 0 ? sz : -sz);
+    }
+  }
+  const upload = (data) => {
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    return { buf, n: data.length / 3 };
+  };
+  const B = { rim: upload(new Float32Array(ringPts)), sea: upload(SEA), land: upload(LAND) };
+  const points = (b) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.buf);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, b.n);
+  };
+  gl.enableVertexAttribArray(0);
+  gl.enable(gl.BLEND);
+  gl.clearColor(C.bg[0], C.bg[1], C.bg[2], 1);
+  canvas.addEventListener("webglcontextlost", onLost);
+
+  let last = "";
+  function draw(cv, st, cl, sl, cp, sp, dotBase, reg) {
+    /* nothing moved: the last picture is still on screen */
+    const key = [cv.w, cv.h, cv.dpr, st.lonR, st.latR, st.R, st.cx, st.cy].join();
+    if (key === last) return;
+    last = key;
+    const W = cv.canvas.width;
+    const H = cv.canvas.height;
+    if (canvas.width !== W || canvas.height !== H) {
+      canvas.width = W;
+      canvas.height = H;
+    }
+    gl.viewport(0, 0, W, H);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform4f(U.rot, cl, sl, cp, sp);
+    gl.uniform3f(U.disc, st.cx, st.cy, st.R);
+    gl.uniform2f(U.res, cv.w, cv.h);
+    gl.uniform1f(U.dpr, cv.dpr);
+
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.uniform1f(U.mult, 0);
+    gl.uniform1f(U.alpha, 1);
+    gl.uniform1f(U.rim, 1);
+    gl.uniform3f(U.edge, st.cx * cv.dpr, (cv.h - st.cy) * cv.dpr, st.R * cv.dpr);
+    gl.uniform3fv(U.colA, C.cyan);
+    gl.uniform3fv(U.colB, C.magenta);
+    points(B.rim);
+
+    gl.uniform1f(U.rim, 0);
+    gl.uniform3f(U.edge, 0, 0, 0);
+    gl.uniform1f(U.alpha, 0.22);
+    gl.uniform2f(U.off, 0.5, 0.5);
+    gl.uniform2f(U.size, 1, 0);
+    gl.uniform3fv(U.colA, C.ink);
+    points(B.sea);
+
+    gl.blendFunc(gl.DST_COLOR, gl.ZERO);
+    gl.uniform1f(U.mult, 1);
+    gl.uniform2f(U.size, dotBase * 0.45, dotBase * 0.55);
+    for (const [col, x, y] of [[C.cyan, -reg, -reg * 0.7], [C.magenta, reg, reg * 0.6], [C.yellow, -reg * 0.5, reg]]) {
+      gl.uniform3fv(U.colA, col);
+      gl.uniform2f(U.off, x, y);
+      points(B.land);
+    }
+  }
+  return { draw };
+}
+
 function initGlobe() {
   const sec = $("#reach");
   const canvas = $("#globeCanvas");
   const tagsHost = $("#globeTags");
   const hud = $("#globeHud");
   const stopsEl = $("#globeStops");
-  const cv = makeCanvas(canvas);
+  /* The dots are drawn by the graphics card (globeDots) on a canvas underneath;
+     this 2D canvas only carries the lines, routes and markers. */
+  const dotsCanvas = el("canvas", { "aria-hidden": "true" });
+  let dots = null;
 
   /* land mask */
   const bin = atob(PF_LAND.b64);
@@ -5814,6 +5974,20 @@ function initGlobe() {
   }
   const LAND = new Float32Array(land);
   const SEA = new Float32Array(sea);
+
+  try {
+    dots = globeDots(dotsCanvas, LAND, SEA, () => { dots = null; dotsCanvas.remove(); });
+  } catch (err) {
+    console.warn(err);
+  }
+  if (dots) canvas.before(dotsCanvas);
+  const cv = makeCanvas(canvas, null, dots ? 5e6 : 1.4e6);
+  /* without a graphics card: draw every 3rd dot, and fewer still if it lags */
+  let stride = 3;
+  let slow = 0;
+  let easedP = 0;
+  let lastT = -1;
+  let hudText = "";
 
   const toVec = (lat, lon) => {
     const p = (lat * Math.PI) / 180;
@@ -5888,7 +6062,13 @@ function initGlobe() {
 
   function draw(t, dt) {
     const { ctx, w, h } = cv;
-    const p = sectionProgress(sec);
+    /* glide towards the scroll position, so mouse-wheel steps don't jerk */
+    const target = sectionProgress(sec);
+    if (t - lastT > 0.25) easedP = target;
+    lastT = t;
+    easedP += (target - easedP) * (1 - Math.exp(-dt * 10));
+    if (Math.abs(target - easedP) < 0.0004) easedP = target;
+    const p = easedP;
     autoLon += dt * (REDUCED ? 0 : 9);
     const toIndia = smooth(invLerp(0.08, 0.5, p));
     const zoom = smooth(invLerp(0.42, 0.85, p));
@@ -5905,19 +6085,21 @@ function initGlobe() {
 
     ctx.clearRect(0, 0, w, h);
 
-    /* atmosphere rim — halftone rings, cyan below-left, magenta above-right */
-    const ringN = 180;
-    for (let ring = 0; ring < 7; ring++) {
-      const rr = state.R * (1.0 + ring * 0.018);
-      const fade = 1 - ring / 7;
-      for (let i = 0; i < ringN; i++) {
-        const a = (i / ringN) * TAU + ring * 0.02;
-        const side = Math.cos(a + Math.PI * 0.25);
-        const col = side > 0 ? INK.cyan : INK.magenta;
-        const sz = (1.1 + Math.abs(side) * 2.4) * fade;
-        if (sz < 0.5) continue;
-        ctx.fillStyle = col;
-        ctx.fillRect(state.cx + Math.cos(a) * rr - sz / 2, state.cy + Math.sin(a) * rr - sz / 2, sz, sz);
+    if (!dots) {
+      /* atmosphere rim — halftone rings, cyan below-left, magenta above-right */
+      const ringN = 180;
+      for (let ring = 0; ring < 7; ring++) {
+        const rr = state.R * (1.0 + ring * 0.018);
+        const fade = 1 - ring / 7;
+        for (let i = 0; i < ringN; i++) {
+          const a = (i / ringN) * TAU + ring * 0.02;
+          const side = Math.cos(a + Math.PI * 0.25);
+          const col = side > 0 ? INK.cyan : INK.magenta;
+          const sz = (1.1 + Math.abs(side) * 2.4) * fade;
+          if (sz < 0.5) continue;
+          ctx.fillStyle = col;
+          ctx.fillRect(state.cx + Math.cos(a) * rr - sz / 2, state.cy + Math.sin(a) * rr - sz / 2, sz, sz);
+        }
       }
     }
 
@@ -5925,7 +6107,7 @@ function initGlobe() {
     ctx.fillStyle = INK.bg;
     ctx.beginPath();
     ctx.arc(state.cx, state.cy, state.R, 0, TAU);
-    ctx.fill();
+    if (!dots) ctx.fill();
     ctx.strokeStyle = INK.ink;
     ctx.lineWidth = 1;
     ctx.stroke();
@@ -5959,42 +6141,51 @@ function initGlobe() {
       ctx.stroke();
     }
 
-    /* sea dots */
-    ctx.fillStyle = "rgba(32,30,29,0.22)";
-    for (let i = 0; i < SEA.length; i += 3) {
-      project(SEA[i], SEA[i + 1], SEA[i + 2], tmp);
-      if (tmp[2] <= 0.02) continue;
-      if (tmp[0] < -4 || tmp[1] < -4 || tmp[0] > w + 4 || tmp[1] > h + 4) continue;
-      ctx.fillRect(tmp[0], tmp[1], 1, 1);
-    }
-
-    /* land, three plates */
     const dotBase = clamp(state.R / 260, 1.1, 5.5);
     const reg = clamp(state.R / 300, 0.8, 3.2);
-    plates[0][1] = -reg;        plates[0][2] = -reg * 0.7;
-    plates[1][1] = reg;         plates[1][2] = reg * 0.6;
-    plates[2][1] = -reg * 0.5;  plates[2][2] = reg;
-    ctx.globalCompositeOperation = "multiply";
-    let m = 0;
-    for (let i = 0; i < LAND.length; i += 3) {
-      project(LAND[i], LAND[i + 1], LAND[i + 2], tmp);
-      if (tmp[2] <= 0) continue;
-      if (tmp[0] < -10 || tmp[1] < -10 || tmp[0] > w + 10 || tmp[1] > h + 10) continue;
-      proj[m++] = tmp[0];
-      proj[m++] = tmp[1];
-      /* store the dot size, not z: it was recomputed once per plate */
-      proj[m++] = dotBase * (0.45 + 0.55 * tmp[2]);
-    }
-    for (let pi = 0; pi < plates.length; pi++) {
-      const ox = plates[pi][1];
-      const oy = plates[pi][2];
-      ctx.fillStyle = plates[pi][0];
-      for (let i = 0; i < m; i += 3) {
-        const s = proj[i + 2];
-        ctx.fillRect(proj[i] + ox - s * 0.5, proj[i + 1] + oy - s * 0.5, s, s);
+    if (dots) {
+      dots.draw(cv, state, cl, sl, cp, sp, dotBase, reg);
+    } else {
+      slow = lerp(slow, dt, 0.08);
+      if (slow > 0.03 && stride < 8) {
+        stride++;
+        slow = 0;
       }
+      /* sea dots */
+      ctx.fillStyle = "rgba(32,30,29,0.22)";
+      for (let i = 0; i < SEA.length; i += 3 * stride) {
+        project(SEA[i], SEA[i + 1], SEA[i + 2], tmp);
+        if (tmp[2] <= 0.02) continue;
+        if (tmp[0] < -4 || tmp[1] < -4 || tmp[0] > w + 4 || tmp[1] > h + 4) continue;
+        ctx.fillRect(tmp[0], tmp[1], 1, 1);
+      }
+
+      /* land, three plates */
+      plates[0][1] = -reg;        plates[0][2] = -reg * 0.7;
+      plates[1][1] = reg;         plates[1][2] = reg * 0.6;
+      plates[2][1] = -reg * 0.5;  plates[2][2] = reg;
+      ctx.globalCompositeOperation = "multiply";
+      let m = 0;
+      for (let i = 0; i < LAND.length; i += 3 * stride) {
+        project(LAND[i], LAND[i + 1], LAND[i + 2], tmp);
+        if (tmp[2] <= 0) continue;
+        if (tmp[0] < -10 || tmp[1] < -10 || tmp[0] > w + 10 || tmp[1] > h + 10) continue;
+        proj[m++] = tmp[0];
+        proj[m++] = tmp[1];
+        /* store the dot size, not z: it was recomputed once per plate */
+        proj[m++] = dotBase * Math.sqrt(stride) * (0.45 + 0.55 * tmp[2]);
+      }
+      for (let pi = 0; pi < plates.length; pi++) {
+        const ox = plates[pi][1];
+        const oy = plates[pi][2];
+        ctx.fillStyle = plates[pi][0];
+        for (let i = 0; i < m; i += 3) {
+          const s = proj[i + 2];
+          ctx.fillRect(proj[i] + ox - s * 0.5, proj[i + 1] + oy - s * 0.5, s, s);
+        }
+      }
+      ctx.globalCompositeOperation = "source-over";
     }
-    ctx.globalCompositeOperation = "source-over";
 
     /* arcs from home */
     const arcK = invLerp(0.3, 0.8, p);
@@ -6064,12 +6255,15 @@ function initGlobe() {
       }
       const offY = pl.id === "kgp" ? 18 : -30;
       const offX = pl.id === "kgp" ? 14 : 4;
-      pl.tag.style.transform = `translate(${Math.round(tmp[0] + offX)}px, ${Math.round(tmp[1] + offY)}px)`;
-      pl.tag.style.opacity = vis ? 1 : 0;
-      pl.li.classList.toggle("is-on", pl.active);
+      /* touch the page only when something changed */
+      const place = vis ? `translate(${Math.round(tmp[0] + offX)}px, ${Math.round(tmp[1] + offY)}px)` : pl.at || "";
+      if (place !== pl.at) pl.tag.style.transform = pl.at = place;
+      if (vis !== pl.vis) pl.tag.style.opacity = (pl.vis = vis) ? 1 : 0;
+      if (pl.active !== pl.lit) pl.li.classList.toggle("is-on", (pl.lit = pl.active));
     });
 
-    hud.innerHTML = `LAT ${state.lat.toFixed(2)}° ${state.lat >= 0 ? "N" : "S"}<br>LON ${Math.abs(state.lon).toFixed(2)}° ${state.lon >= 0 ? "E" : "W"}<br>ZOOM ${(state.R / (minDim * 0.46)).toFixed(1)}×<br>ROUTES ${activeCount} / ${places.length - 1}`;
+    const text = `LAT ${state.lat.toFixed(2)}° ${state.lat >= 0 ? "N" : "S"}<br>LON ${Math.abs(state.lon).toFixed(2)}° ${state.lon >= 0 ? "E" : "W"}<br>ZOOM ${(state.R / (minDim * 0.46)).toFixed(1)}×<br>ROUTES ${activeCount} / ${places.length - 1}`;
+    if (text !== hudText) hud.innerHTML = hudText = text;
   }
 
   Loop.add(sec, draw);
@@ -6315,7 +6509,7 @@ document.querySelectorAll("[data-film]").forEach((a) =>
   })
 );
 </script>
-<script src="projects/stack.js?v=3" defer></script>
+<script src="projects/stack.js?v=4" defer></script>
 <script src="play/play.js?v=3" defer></script>
 </body>
 </html>

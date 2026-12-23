@@ -74,7 +74,7 @@ html.pl-on .wins{position:relative}.wins>*{position:relative}
 @media (prefers-reduced-motion:reduce){.pl-btn,.quiz__card,.quiz__card em,.pit__card,.leak__puff,.post .pc,.post .postmark{animation:none!important;transition:none!important}}
 /* press: links in the middle, clippings going round */
 html.pl-on .press{position:relative;display:grid;place-items:center;height:max(860px,112svh);padding:0 var(--gutter);background:#201E1D;overflow:hidden;touch-action:pan-y}
-.vx{position:absolute;inset:0;cursor:grab}.vx.held{cursor:grabbing}
+#press{overflow-x:clip}.vx{position:absolute;inset:0;cursor:grab}.vx.held{cursor:grabbing}
 .vx__c{position:absolute;left:50%;top:50%;padding:7px;border:0;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.45);cursor:inherit;will-change:transform;user-select:none;-webkit-user-select:none}
 .vx__c img{display:block;width:100%;height:auto;pointer-events:none}.vx__c:hover{outline:5px solid #FFD400}
 html.pl-on .press__box{position:relative;z-index:200;display:flex;flex-direction:column;width:min(720px,56vw);height:min(660px,76svh);padding:26px 30px 20px;background:var(--bg);border:3px solid var(--ink);box-shadow:0 0 0 7px #FFD400,0 30px 80px rgba(0,0,0,.6)}

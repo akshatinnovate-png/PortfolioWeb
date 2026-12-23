@@ -14,6 +14,8 @@
 .sx .pj{position:relative;background:var(--bg);color:var(--fg)}
 .sx .pj:not(:first-of-type)::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:12px;background:radial-gradient(circle 7.5px at 12px 0,#0000 96%,var(--bg)) 0 0/24px 12px repeat-x}
 .sx .pj__in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center;width:min(1320px,100% - 2*var(--pad));margin-inline:auto;padding:54px 0}
+/* completely covered by the next card: don't draw it */
+.sx .pj.under .pj__in{opacity:0}
 .sx .pj__stamp{position:relative;justify-self:center;width:min(100%,calc((100vh - 130px)*.8148));transform:rotate(-3deg);perspective:1100px}
 .sx .pj__stamp::before{content:'';position:absolute;inset:7% 6% 2%;background:rgba(8,12,20,.5);filter:blur(26px);transform:translate(calc(var(--tx,0)*-34px),calc(22px - var(--ty,0)*26px))}
 .sx .live{display:block;position:relative;width:100%;height:auto;transform:rotateY(calc(var(--tx,0)*22deg)) rotateX(calc(var(--ty,0)*-18deg));transition:transform .35s ease-out;font-family:var(--text)}

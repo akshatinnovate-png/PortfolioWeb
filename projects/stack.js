@@ -18,7 +18,8 @@
     rail.classList.toggle('show', show); document.body.classList.toggle('in-stack', show && wide.matches)
     if (b.top > vh * 1.5 || b.bottom < -vh) return
     const ys = marks.map((m) => m.getBoundingClientRect().top); let n = 0
-    ys.forEach((y, i) => { if (y < vh * .5) n = i; panels[i].classList.toggle('in', y < vh * .55); const nx = ys[i + 1], k = !still && wide.matches && nx !== undefined ? Math.max(0, Math.min(1, 1 - nx / vh)) : 0; $('.pj__in', panels[i]).style.transform = k ? `translateY(${-70 * k}px) scale(${1 - .14 * k}) rotate(${(i % 2 ? 1.6 : -1.6) * k}deg)` : '' })
+    const pile = getComputedStyle(panels[0]).position === 'sticky'
+    ys.forEach((y, i) => { if (y < vh * .5) n = i; panels[i].classList.toggle('in', y < vh * .55); const nx = ys[i + 1]; panels[i].classList.toggle('under', pile && nx !== undefined && nx < -2); const k = !still && wide.matches && nx !== undefined ? Math.max(0, Math.min(1, 1 - nx / vh)) : 0; $('.pj__in', panels[i]).style.transform = k ? `translateY(${-70 * k}px) scale(${1 - .14 * k}) rotate(${(i % 2 ? 1.6 : -1.6) * k}deg)` : '' })
     dots.forEach((a, i) => a.classList.toggle('on', i === n))
   }
   const ask = () => { if (!q) q = requestAnimationFrame(place) }
