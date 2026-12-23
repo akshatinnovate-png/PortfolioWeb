@@ -72,4 +72,16 @@ html.pl-on .wins{position:relative}.wins>*{position:relative}
 .post .qm{transition:.2s}
 @media (max-width:760px){.post .pc{grid-template-columns:minmax(0,1fr)}.post .pc__to{border-left:0;border-top:1.5px solid #CDD5DC}}
 @media (prefers-reduced-motion:reduce){.pl-btn,.quiz__card,.quiz__card em,.pit__card,.leak__puff,.post .pc,.post .postmark{animation:none!important;transition:none!important}}
-html.pl-on .press{padding-top:110px}
+/* press: links in the middle, clippings going round */
+html.pl-on .press{position:relative;display:grid;place-items:center;height:max(860px,112svh);padding:0 var(--gutter);background:#201E1D;overflow:hidden;touch-action:pan-y}
+.vx{position:absolute;inset:0;cursor:grab}.vx.held{cursor:grabbing}
+.vx__c{position:absolute;left:50%;top:50%;padding:7px;border:0;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.45);cursor:inherit;will-change:transform;user-select:none;-webkit-user-select:none}
+.vx__c img{display:block;width:100%;height:auto;pointer-events:none}.vx__c:hover{outline:5px solid #FFD400}
+html.pl-on .press__box{position:relative;z-index:200;display:flex;flex-direction:column;width:min(720px,56vw);height:min(660px,76svh);padding:26px 30px 20px;background:var(--bg);border:3px solid var(--ink);box-shadow:0 0 0 7px #FFD400,0 30px 80px rgba(0,0,0,.6)}
+html.pl-on .press__box h2{margin-top:10px!important;font-size:clamp(34px,3.6vw,56px)}
+html.pl-on .press__list{flex:1;min-height:0;margin-top:16px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--m-600) transparent}
+html.pl-on .press__link{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 12px 14px 0}html.pl-on .press__head{grid-column:1/-1;grid-row:2}
+html.pl-on .press__more{margin-top:14px}.vx__btn{position:absolute;right:26px;top:26px}
+.vx__big{max-width:min(94vw,1000px);max-height:92svh;padding:14px;border:3px solid var(--ink);background:#fff;overflow:auto}.vx__big::backdrop{background:rgba(20,18,17,.8)}
+.vx__big img{display:block;max-width:100%;max-height:76svh;width:auto;height:auto;margin:14px auto 0}
+@media (max-width:760px){html.pl-on .press{height:max(760px,108svh)}html.pl-on .press__box{width:84vw;height:62svh;padding:18px 18px 14px}.vx__btn{position:static;align-self:flex-start;margin-top:10px}}

@@ -10,7 +10,7 @@
 .sx p{max-width:none;font-family:inherit}.sx :is(button,input){font:inherit;color:inherit}.sx button{cursor:pointer}
 .sx :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:3px}
 .sx__note{padding:0 var(--gutter) 34px!important;font-weight:500;color:var(--n-700)}
-.sx .anchor{height:0}.sx .stack{position:relative}
+.sx .anchor{height:0}.sx .stack{position:relative;overflow-x:clip}
 .sx .pj{position:relative;background:var(--bg);color:var(--fg)}
 .sx .pj:not(:first-of-type)::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:12px;background:radial-gradient(circle 7.5px at 12px 0,#0000 96%,var(--bg)) 0 0/24px 12px repeat-x}
 .sx .pj__in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center;width:min(1320px,100% - 2*var(--pad));margin-inline:auto;padding:54px 0}
